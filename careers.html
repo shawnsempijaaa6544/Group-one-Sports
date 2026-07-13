@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Careers at Group One Sports + Entertainment — Join Africa's most dynamic sports and entertainment ecosystem builder. View open positions.">
+  <meta property="og:title" content="Careers | Group One Sports + Entertainment">
+  <title>Careers | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .benefit-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      transition: all var(--duration-mid);
+    }
+    .benefit-card:hover {
+      border-color: var(--border-blue);
+      background: var(--surface-2);
+      transform: translateY(-4px);
+    }
+    .jobs-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .jobs-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 900px) { .benefits-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .benefits-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="page-hero section-xl" style="background:linear-gradient(160deg,var(--charcoal),var(--black));min-height:60vh;position:relative;overflow:hidden;">
+      <div class="orb orb-blue" style="width:600px;height:600px;top:-100px;right:0;opacity:0.08;"></div>
+      <div class="orb orb-gold" style="width:300px;height:300px;bottom:0;left:10%;opacity:0.08;"></div>
+      <div class="hero-fade-bottom"></div>
+      <div class="container page-hero-content">
+        <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-blue">Join Our Team</span></div>
+        <h1 class="display-xl" style="max-width:700px;">
+          Build the Future<br>of <span class="text-gradient-blue">African Sports</span><br>With Us
+        </h1>
+        <p class="body-lg" style="max-width:520px;margin-top:1.5rem;">
+          We're looking for bold thinkers, creative problem-solvers, and passionate builders who believe Africa's best sporting chapter is still to come.
+        </p>
+        <a href="#open-roles" class="btn btn-primary btn-lg" style="margin-top:2.5rem;">See Open Roles</a>
+      </div>
+    </section>
+
+    <!-- Culture -->
+    <section class="section-lg">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+          <div>
+            <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-blue">Our Culture</span></div>
+            <h2 class="display-md reveal" style="margin-bottom:1.5rem;">More Than a Job —<br><span class="text-gradient-blue">A Movement</span></h2>
+            <p class="body-lg reveal delay-2">At Group One, we don't hire for positions — we recruit for purpose. Every person on this team is building something that will outlast all of us.</p>
+            <p class="body-md reveal delay-3" style="margin-top:1rem;">We're pan-African, globally connected, technology-forward, and deeply human. We believe the best work comes when talented people are given real ownership, real challenges, and real impact.</p>
+            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;" class="reveal delay-4">
+              <span class="badge badge-blue">Pan-African Team</span>
+              <span class="badge badge-gold">Remote-First</span>
+              <span class="badge badge-blue">Ownership Culture</span>
+              <span class="badge badge-gold">High Impact</span>
+            </div>
+          </div>
+          <div style="border-radius:var(--radius-2xl);overflow:hidden;background:var(--charcoal-3);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;" class="reveal-right">
+            <div style="font-size:6rem;text-align:center;opacity:0.5;"><i class="fa-solid fa-building"></i><br><i class="fa-solid fa-earth-africa"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="section-lg" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-gold">Why Join Us</span></div>
+          <h2 class="display-md reveal">What We <span class="text-gradient-gold">Offer</span></h2>
+        </div>
+        <div class="benefits-grid stagger-children">
+          <div class="benefit-card">
+            <div style="font-size:2rem;margin-bottom:1rem;"><i class="fa-solid fa-earth-africa"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Continental Impact</h4>
+            <p class="body-sm">Your work shapes Africa's sports economy — not just a company's bottom line.</p>
+          </div>
+          <div class="benefit-card">
+            <div style="font-size:2rem;margin-bottom:1rem;"><i class="fa-solid fa-sack-dollar"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Competitive Compensation</h4>
+            <p class="body-sm">Top-tier salaries, performance bonuses, and equity for senior roles.</p>
+          </div>
+          <div class="benefit-card">
+            <div style="font-size:2rem;margin-bottom:1rem;"><i class="fa-solid fa-house"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Remote-First</h4>
+            <p class="body-sm">Work from anywhere across Africa or globally with flexible arrangements.</p>
+          </div>
+          <div class="benefit-card">
+            <div style="font-size:2rem;margin-bottom:1rem;"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Learning Budget</h4>
+            <p class="body-sm">Annual budget for courses, conferences, certifications, and books.</p>
+          </div>
+          <div class="benefit-card">
+            <div style="font-size:2rem;margin-bottom:1rem;"><i class="fa-solid fa-futbol"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Sports & Events Access</h4>
+            <p class="body-sm">VIP access to G1 events and tickets to major African and global sports events.</p>
+          </div>
+          <div class="benefit-card">
+            <div style="font-size:2rem;margin-bottom:1rem;"><i class="fa-solid fa-rocket"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Career Growth</h4>
+            <p class="body-sm">Fast-track growth in a rapidly scaling company with real ownership opportunities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Roles -->
+    <section class="section-lg" id="open-roles">
+      <div class="container">
+        <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;">
+          <div>
+            <div class="section-label"><span class="label-blue">Open Positions</span></div>
+            <h2 class="display-md reveal">Current <span class="text-gradient-blue">Opportunities</span></h2>
+          </div>
+          <span class="badge badge-blue">12 Open Roles</span>
+        </div>
+
+        <div class="jobs-tabs">
+          <button class="filter-btn active" data-filter="all">All Departments</button>
+          <button class="filter-btn" data-filter="commercial">Commercial</button>
+          <button class="filter-btn" data-filter="technology">Technology</button>
+          <button class="filter-btn" data-filter="talent">Talent</button>
+          <button class="filter-btn" data-filter="events">Events</button>
+          <button class="filter-btn" data-filter="creative">Creative</button>
+        </div>
+
+        <div class="jobs-list">
+          <div class="job-card reveal" data-category="commercial">
+            <span class="job-card-dept">Commercial</span>
+            <span class="job-card-title">Head of Brand Partnerships — West Africa</span>
+            <span class="job-card-location"><i class="fa-solid fa-location-dot"></i> Lagos, Nigeria</span>
+            <span class="job-card-type">Full-Time</span>
+            <span class="job-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="job-card reveal delay-2" data-category="technology">
+            <span class="job-card-dept">Technology</span>
+            <span class="job-card-title">Senior Full-Stack Engineer — Platforms</span>
+            <span class="job-card-location"><i class="fa-solid fa-location-dot"></i> Remote (Africa)</span>
+            <span class="job-card-type">Full-Time</span>
+            <span class="job-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="job-card reveal delay-3" data-category="talent">
+            <span class="job-card-dept">Talent</span>
+            <span class="job-card-title">Athlete Relations Manager — East Africa</span>
+            <span class="job-card-location"><i class="fa-solid fa-location-dot"></i> Nairobi, Kenya</span>
+            <span class="job-card-type">Full-Time</span>
+            <span class="job-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="job-card reveal delay-4" data-category="events">
+            <span class="job-card-dept">Events</span>
+            <span class="job-card-title">Event Production Director</span>
+            <span class="job-card-location"><i class="fa-solid fa-location-dot"></i> Accra, Ghana</span>
+            <span class="job-card-type">Full-Time</span>
+            <span class="job-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="job-card reveal delay-5" data-category="creative">
+            <span class="job-card-dept">Creative</span>
+            <span class="job-card-title">Senior UX/UI Designer</span>
+            <span class="job-card-location"><i class="fa-solid fa-location-dot"></i> Remote (Global)</span>
+            <span class="job-card-type">Full-Time</span>
+            <span class="job-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="job-card reveal" data-category="technology">
+            <span class="job-card-dept">Technology</span>
+            <span class="job-card-title">Data Science Lead — Sports Analytics</span>
+            <span class="job-card-location"><i class="fa-solid fa-location-dot"></i> Remote (Africa)</span>
+            <span class="job-card-type">Full-Time</span>
+            <span class="job-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="job-card reveal delay-2" data-category="commercial">
+            <span class="job-card-dept">Commercial</span>
+            <span class="job-card-title">Sponsorship Sales Manager — Sports</span>
+            <span class="job-card-location"><i class="fa-solid fa-location-dot"></i> Johannesburg, SA</span>
+            <span class="job-card-type">Full-Time</span>
+            <span class="job-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+          <div class="job-card reveal delay-3" data-category="talent">
+            <span class="job-card-dept">Talent</span>
+            <span class="job-card-title">Creator Management Associate</span>
+            <span class="job-card-location"><i class="fa-solid fa-location-dot"></i> Remote (Africa)</span>
+            <span class="job-card-type">Contract</span>
+            <span class="job-card-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <div class="text-center mt-12">
+          <p class="body-md" style="margin-bottom:1.5rem;">Don't see your role? We're always looking for exceptional people.</p>
+          <a href="contact.html" class="btn btn-outline-blue btn-lg">Send a Speculative Application →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <h2 class="display-md reveal" style="margin-bottom:1.5rem;">Your Career<br><span class="text-gradient-gold">Starts Here</span></h2>
+        <a href="contact.html" class="btn btn-gold btn-lg reveal delay-2">Apply Today →</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

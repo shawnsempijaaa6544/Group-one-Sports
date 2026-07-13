@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Group One Sports + Entertainment — Africa's premier sports and entertainment ecosystem builder. Our mission, vision, philosophy, and journey.">
+  <meta property="og:title" content="About | Group One Sports + Entertainment">
+  <meta property="og:description" content="The story behind Africa's leading sports ecosystem builder.">
+  <title>About | Group One Sports + Entertainment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .about-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .ecosystem-diagram {
+      background: var(--charcoal-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-2xl);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .diagram-center {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--electric-blue), var(--gold));
+      margin: 0 auto 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: white;
+      box-shadow: 0 0 50px rgba(0,102,255,0.3);
+      animation: ctaPulse 3s ease-in-out infinite;
+    }
+    .diagram-orbits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .diagram-node {
+      text-align: center;
+      padding: 1.25rem;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      transition: all var(--duration-mid);
+      cursor: default;
+    }
+    .diagram-node:hover {
+      border-color: var(--border-blue);
+      background: var(--surface-2);
+      transform: translateY(-3px);
+    }
+    .diagram-node-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .diagram-node-label { font-size: 0.8rem; font-weight: 600; color: var(--white-dim); }
+    @media (max-width: 900px) {
+      .about-hero-grid { grid-template-columns: 1fr; }
+      .philosophy-grid { grid-template-columns: 1fr; }
+      .diagram-orbits { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+    <!-- Page Hero -->
+    <section class="page-hero" style="min-height:65vh; background: linear-gradient(160deg, var(--charcoal) 0%, var(--black) 60%), url('assets/images/about_vision.png') center/cover; background-blend-mode: overlay;">
+      <div class="orb orb-blue" style="width:500px;height:500px;top:-100px;right:10%;opacity:0.12;"></div>
+      <div class="orb orb-gold" style="width:300px;height:300px;bottom:0;left:5%;opacity:0.1;"></div>
+      <div class="hero-fade-bottom"></div>
+      <div class="container page-hero-content">
+        <div class="section-label" style="margin-bottom:1.5rem;">
+          <span class="label-blue">Our Story</span>
+        </div>
+        <h1 class="display-xl" style="max-width:700px;">
+          We Don't Just<br>Enter Markets —<br><span class="text-gradient-blue">We Build Them</span>
+        </h1>
+        <p class="body-lg" style="max-width:520px; margin-top:1.5rem;">
+          Group One Sports + Entertainment was born from a singular conviction: Africa's sports and entertainment story is the world's most important untold commercial narrative.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── Mission & Vision ── -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="about-hero-grid">
+          <div>
+            <div class="section-label" style="margin-bottom:1.5rem;">
+              <span class="label-blue">Who We Are</span>
+            </div>
+            <h2 class="heading-xl reveal" style="margin-bottom:1.5rem;">
+              Africa's Sports & Entertainment <span class="text-gradient-gold">Ecosystem Builder</span>
+            </h2>
+            <p class="body-lg reveal delay-2">
+              Group One Sports + Entertainment is not an events company. We are an ecosystem builder — architecting the infrastructure, relationships, and platforms that will define African sports and entertainment for the next generation.
+            </p>
+            <p class="body-md reveal delay-3" style="margin-top:1rem;">
+              We operate at the intersection of talent, brands, technology, and culture — creating sustainable systems that generate value for all stakeholders simultaneously.
+            </p>
+            <div style="display:flex; gap:3rem; margin-top:2.5rem;" class="reveal delay-4">
+              <div class="stat-item">
+                <span class="stat-number blue" style="font-size:3rem;" data-counter data-target="5" data-suffix="+">0+</span>
+                <span class="stat-label">Years Building</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number gold" style="font-size:3rem;" data-counter data-target="54">0</span>
+                <span class="stat-label">Countries Reached</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number blue" style="font-size:3rem;" data-counter data-target="200" data-suffix="+">0+</span>
+                <span class="stat-label">Partners</span>
+              </div>
+            </div>
+          </div>
+          <div class="reveal-right">
+            <img src="assets/images/about_vision.png" alt="Group One Vision" style="width:100%;border-radius:var(--radius-2xl); object-fit:cover; aspect-ratio:4/3;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="divider-blue"></div></div>
+
+    <!-- ── Philosophy ── -->
+    <section class="section-lg" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-gold">Our Philosophy</span></div>
+          <h2 class="display-md reveal">What Drives <span class="text-gradient-gold">Everything We Do</span></h2>
+        </div>
+        <div class="philosophy-grid stagger-children">
+          <div class="philosophy-card tilt-card">
+            <div style="font-size:2.5rem;margin-bottom:1rem;"><i class="fa-solid fa-earth-africa"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem; color:var(--electric-blue);">Mission</h3>
+            <p class="body-md">To design, build and scale sports-led ecosystems that unlock commercial value for brands, sustainable careers for talent, and long-term infrastructure for Africa.</p>
+          </div>
+          <div class="philosophy-card tilt-card">
+            <div style="font-size:2.5rem;margin-bottom:1rem;"><i class="fa-solid fa-binoculars"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem; color:var(--gold);">Vision</h3>
+            <p class="body-md">To be the definitive global platform for African sports and entertainment — recognized by the world's leading brands, athletes, and investors as the gateway to Africa's sporting future.</p>
+          </div>
+          <div class="philosophy-card tilt-card">
+            <div style="font-size:2.5rem;margin-bottom:1rem;"><i class="fa-solid fa-bolt"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem; color:var(--electric-blue);">Core Philosophy</h3>
+            <p class="body-md">We believe sustainable ecosystems create more value than transactional events. Every project we build adds a permanent layer to Africa's sports economy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Timeline ── -->
+    <section class="section-lg">
+      <div class="container">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;">
+          <div>
+            <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-blue">Our Journey</span></div>
+            <h2 class="display-md reveal" style="margin-bottom:3rem;">Building Block<br>By <span class="text-gradient-blue">Block</span></h2>
+            <div class="timeline reveal delay-2">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2020</div>
+                <div class="timeline-title">Foundation</div>
+                <div class="timeline-desc">Group One Sports + Entertainment founded with a mandate to build Africa's first integrated sports ecosystem platform.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" style="background:var(--gold);"></div>
+                <div class="timeline-year">2021</div>
+                <div class="timeline-title">First 50 Athletes</div>
+                <div class="timeline-desc">Signed and began representing 50 athletes across 12 African countries. Launched first brand partnership program.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2022</div>
+                <div class="timeline-title">Platform Launch</div>
+                <div class="timeline-desc">Launched proprietary talent database and analytics platform. Partnered with 3 continental sports federations.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" style="background:var(--gold);"></div>
+                <div class="timeline-year">2023</div>
+                <div class="timeline-title">Continental Expansion</div>
+                <div class="timeline-desc">Expanded operations to 20 African countries. Delivered 15 major events. Generated $50M in brand partnership value.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2024</div>
+                <div class="timeline-title">Global Recognition</div>
+                <div class="timeline-desc">Named Africa's top sports business by multiple industry publications. Reached 250+ athletes and 85+ brand partners.</div>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-dot" style="background:var(--gold);"></div>
+                <div class="timeline-year">2025</div>
+                <div class="timeline-title">The Next Chapter</div>
+                <div class="timeline-desc">Scaling platforms continent-wide. Building the infrastructure for Africa's sports economy for the next decade.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Ecosystem Diagram -->
+          <div class="reveal-right">
+            <div class="section-label" style="margin-bottom:2rem;"><span class="label-gold">The Ecosystem</span></div>
+            <div class="ecosystem-diagram">
+              <div class="diagram-center">
+                <img src="assets/images/main-logo.png" alt="Group One Logo" style="height: 24px; width: auto; object-fit: contain; transform: scale(3); transform-origin: center center;">
+              </div>
+              <div class="diagram-orbits stagger-children">
+                <div class="diagram-node">
+                  <div class="diagram-node-icon"><i class="fa-solid fa-trophy"></i></div>
+                  <div class="diagram-node-label">Talent</div>
+                </div>
+                <div class="diagram-node">
+                  <div class="diagram-node-icon"><i class="fa-solid fa-handshake"></i></div>
+                  <div class="diagram-node-label">Brands</div>
+                </div>
+                <div class="diagram-node">
+                  <div class="diagram-node-icon"><i class="fa-solid fa-laptop"></i></div>
+                  <div class="diagram-node-label">Platforms</div>
+                </div>
+                <div class="diagram-node">
+                  <div class="diagram-node-icon"><i class="fa-solid fa-bullseye"></i></div>
+                  <div class="diagram-node-label">Events</div>
+                </div>
+                <div class="diagram-node">
+                  <div class="diagram-node-icon"><i class="fa-solid fa-chart-column"></i></div>
+                  <div class="diagram-node-label">Analytics</div>
+                </div>
+                <div class="diagram-node">
+                  <div class="diagram-node-icon"><i class="fa-solid fa-tv"></i></div>
+                  <div class="diagram-node-label">Media</div>
+                </div>
+                <div class="diagram-node">
+                  <div class="diagram-node-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                  <div class="diagram-node-label">Academy</div>
+                </div>
+                <div class="diagram-node">
+                  <div class="diagram-node-icon"><i class="fa-solid fa-building"></i></div>
+                  <div class="diagram-node-label">Infrastructure</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <h2 class="display-lg reveal" style="max-width:700px; margin:0 auto 1.5rem;">
+          Be Part of <span class="text-gradient-gold">Africa's Story</span>
+        </h2>
+        <p class="body-lg reveal delay-2" style="max-width:500px; margin:0 auto 3rem;">
+          The continent's greatest chapter is being written right now. Join us.
+        </p>
+        <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;" class="reveal delay-3">
+          <a href="contact.html" class="btn btn-primary btn-lg">Start a Conversation</a>
+          <a href="leadership.html" class="btn btn-outline btn-lg">Meet Our Team</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

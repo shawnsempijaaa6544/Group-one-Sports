@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Leadership — Meet the visionary team behind Group One Sports + Entertainment, Africa's premier sports ecosystem builder.">
+  <meta property="og:title" content="Leadership | Group One Sports + Entertainment">
+  <title>Leadership | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .leader-photo-placeholder {
+      background: linear-gradient(135deg, var(--charcoal-3), var(--charcoal-4));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .advisor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .advisor-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      transition: all var(--duration-mid);
+    }
+    .advisor-card:hover {
+      background: var(--surface-2);
+      border-color: var(--border-gold);
+      transform: translateY(-3px);
+    }
+    .advisor-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--charcoal-3), var(--charcoal-4));
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 2px solid var(--border-mid);
+    }
+    @media (max-width: 1100px) { .leadership-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px)  { .advisor-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .leadership-grid { grid-template-columns: 1fr; } .advisor-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="page-hero section-xl" style="background:linear-gradient(160deg,var(--charcoal),var(--black));min-height:55vh;position:relative;overflow:hidden;">
+      <div class="orb orb-gold" style="width:400px;height:400px;top:-50px;right:15%;opacity:0.1;"></div>
+      <div class="hero-fade-bottom"></div>
+      <div class="container page-hero-content">
+        <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-gold">Our People</span></div>
+        <h1 class="display-xl" style="max-width:700px;">
+          Visionaries Who<br><span class="text-gradient-gold">Built Africa's</span><br>Sports Future
+        </h1>
+        <p class="body-lg" style="max-width:520px;margin-top:1.5rem;">
+          Our leadership team combines decades of experience across sports business, technology, media, finance, and Pan-African markets.
+        </p>
+      </div>
+    </section>
+
+    <!-- Executive Team -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-gold">Executive Team</span></div>
+          <h2 class="display-md reveal">The People<br><span class="text-gradient-gold">Driving the Vision</span></h2>
+        </div>
+        <div class="leadership-grid">
+          <div class="leader-card reveal tilt-card">
+            <div class="leader-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80" alt="David Osei-Mensah" style="width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block;">
+              <div class="leader-card-img-overlay"></div>
+            </div>
+            <div class="leader-card-body">
+              <div class="leader-card-name">David Osei-Mensah</div>
+              <div class="leader-card-role">Chief Executive Officer & Founder</div>
+              <p class="leader-card-bio">15+ years in African sports business. Former VP at a continental sports federation. Built three successful sports ventures before founding Group One.</p>
+              <a href="#" class="leader-card-linkedin">
+                <i class="fa-brands fa-linkedin-in"></i>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="leader-card reveal delay-2 tilt-card">
+            <div class="leader-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Amara Kourouma" style="width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block;">
+              <div class="leader-card-img-overlay"></div>
+            </div>
+            <div class="leader-card-body">
+              <div class="leader-card-name">Amara Kourouma</div>
+              <div class="leader-card-role">Chief Commercial Officer</div>
+              <p class="leader-card-bio">Former Brand Director at a Fortune 500 company's African division. 12 years of continental sponsorship deal experience totaling $200M+ in partnerships.</p>
+              <a href="#" class="leader-card-linkedin">
+                <i class="fa-brands fa-linkedin-in"></i>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="leader-card reveal delay-3 tilt-card">
+            <div class="leader-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&w=600&q=80" alt="Emmanuel Achebe" style="width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block;">
+              <div class="leader-card-img-overlay"></div>
+            </div>
+            <div class="leader-card-body">
+              <div class="leader-card-name">Emmanuel Achebe</div>
+              <div class="leader-card-role">Chief Technology Officer</div>
+              <p class="leader-card-bio">Full-stack tech visionary. Previously built fintech platforms serving 5M+ users across sub-Saharan Africa. Architect of all G1 proprietary platforms.</p>
+              <a href="#" class="leader-card-linkedin">
+                <i class="fa-brands fa-linkedin-in"></i>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="leader-card reveal delay-4 tilt-card">
+            <div class="leader-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Fatima Al-Rashid" style="width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block;">
+              <div class="leader-card-img-overlay"></div>
+            </div>
+            <div class="leader-card-body">
+              <div class="leader-card-name">Fatima Al-Rashid</div>
+              <div class="leader-card-role">Head of Talent Division</div>
+              <p class="leader-card-bio">Former FIFA-licensed agent with a portfolio of 80+ athletes across football, athletics, and basketball. Fluent in English, French, and Arabic.</p>
+              <a href="#" class="leader-card-linkedin">
+                <i class="fa-brands fa-linkedin-in"></i>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="leader-card reveal delay-5 tilt-card">
+            <div class="leader-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80" alt="Kwame Asante" style="width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block;">
+              <div class="leader-card-img-overlay"></div>
+            </div>
+            <div class="leader-card-body">
+              <div class="leader-card-name">Kwame Asante</div>
+              <div class="leader-card-role">Chief Financial Officer</div>
+              <p class="leader-card-bio">Ex-investment banker with Goldman Sachs Africa. Specialist in sports investment structures and continental M&A. MBA from London Business School.</p>
+              <a href="#" class="leader-card-linkedin">
+                <i class="fa-brands fa-linkedin-in"></i>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+          <div class="leader-card reveal delay-6 tilt-card">
+            <div class="leader-card-img-wrap">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1b4393?auto=format&fit=crop&w=600&q=80" alt="Nadia Dlamini" style="width:100%;height:100%;object-fit:cover;aspect-ratio:1;display:block;">
+              <div class="leader-card-img-overlay"></div>
+            </div>
+            <div class="leader-card-body">
+              <div class="leader-card-name">Nadia Dlamini</div>
+              <div class="leader-card-role">Head of Creative & Brand</div>
+              <p class="leader-card-bio">Award-winning creative director behind Africa's most recognized sports campaign of 2023. 10 years building brands at the intersection of sport and culture.</p>
+              <a href="#" class="leader-card-linkedin">
+                <i class="fa-brands fa-linkedin-in"></i>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advisors -->
+    <section class="section-lg" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-blue">Strategic Advisors</span></div>
+          <h2 class="display-md reveal">Guided by <span class="text-gradient-blue">Global Expertise</span></h2>
+        </div>
+        <div class="advisor-grid stagger-children">
+          <div class="advisor-card">
+            <div class="advisor-avatar"><i class="fa-solid fa-trophy"></i></div>
+            <div style="font-weight:700;color:var(--white);font-size:0.95rem;margin-bottom:0.25rem;">James Mwangi</div>
+            <div class="body-sm" style="color:var(--electric-blue);margin-bottom:0.5rem;">Former CAF Executive</div>
+            <p class="body-sm">25 years in continental sports governance and development</p>
+          </div>
+          <div class="advisor-card">
+            <div class="advisor-avatar"><i class="fa-solid fa-briefcase"></i></div>
+            <div style="font-weight:700;color:var(--white);font-size:0.95rem;margin-bottom:0.25rem;">Sarah Chen</div>
+            <div class="body-sm" style="color:var(--gold);margin-bottom:0.5rem;">Tech Investor</div>
+            <p class="body-sm">Managing Partner, Africa Tech Ventures</p>
+          </div>
+          <div class="advisor-card">
+            <div class="advisor-avatar"><i class="fa-solid fa-earth-africa"></i></div>
+            <div style="font-weight:700;color:var(--white);font-size:0.95rem;margin-bottom:0.25rem;">Dr. Yusuf Ibrahim</div>
+            <div class="body-sm" style="color:var(--electric-blue);margin-bottom:0.5rem;">Sports Economist</div>
+            <p class="body-sm">Professor, African School of Economics</p>
+          </div>
+          <div class="advisor-card">
+            <div class="advisor-avatar"><i class="fa-solid fa-tv"></i></div>
+            <div style="font-weight:700;color:var(--white);font-size:0.95rem;margin-bottom:0.25rem;">Marie Dubois</div>
+            <div class="body-sm" style="color:var(--gold);margin-bottom:0.5rem;">Media Executive</div>
+            <p class="body-sm">Former VP, Canal+ Africa</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <h2 class="display-md reveal" style="margin-bottom:1.5rem;">Join a Team<br><span class="text-gradient-gold">Building Africa's Future</span></h2>
+        <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;" class="reveal delay-2">
+          <a href="careers.html" class="btn btn-gold btn-lg">View Open Roles →</a>
+          <a href="contact.html" class="btn btn-outline btn-lg">Contact Leadership →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

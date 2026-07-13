@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Events — Group One Sports produces world-class African sports tournaments, brand activations, conferences, and entertainment events.">
+  <meta property="og:title" content="Events | Group One Sports + Entertainment">
+  <title>Events | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .events-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1.25rem;
+    }
+    .events-masonry .event-card:first-child {
+      grid-column: span 2;
+    }
+    .event-card-img { background: var(--charcoal-3); display:flex; align-items:center; justify-content:center; }
+    .event-timeline-strip {
+      overflow-x: auto;
+      display: flex;
+      gap: 1px;
+      background: var(--border-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .event-timeline-item {
+      flex: 1;
+      min-width: 180px;
+      background: var(--charcoal-2);
+      padding: 1.5rem;
+      transition: all var(--duration-mid);
+      cursor: default;
+    }
+    .event-timeline-item:hover {
+      background: var(--surface-3);
+    }
+    .event-timeline-item.active {
+      background: var(--blue-faint);
+      border-bottom: 2px solid var(--electric-blue);
+    }
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .capability-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-align: center;
+      transition: all var(--duration-mid);
+    }
+    .capability-card:hover {
+      background: var(--surface-2);
+      border-color: var(--border-blue);
+      transform: translateY(-3px);
+    }
+    .capability-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    @media (max-width: 900px) {
+      .events-masonry { grid-template-columns: 1fr 1fr; }
+      .events-masonry .event-card:first-child { grid-column: 1 / -1; }
+      .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .events-masonry { grid-template-columns: 1fr; }
+      .events-masonry .event-card:first-child { grid-column: span 1; }
+      .capabilities-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="hero" style="min-height:80vh;">
+      <div style="position:absolute;inset:0;z-index:1;background-image:url('assets/images/events_bg.png');background-size:cover;background-position:center;opacity:0.3;"></div>
+      <div class="hero-gradient-bg"></div>
+      <div class="hero-fade-bottom"></div>
+      <div class="hero-fade-top"></div>
+      <div class="orb orb-gold" style="width:500px;height:500px;bottom:0;right:0;opacity:0.12;"></div>
+      <div class="hero-content container" style="display:flex;flex-direction:column;justify-content:flex-end;min-height:80vh;padding-bottom:5rem;">
+        <div class="hero-eyebrow" style="opacity:1;transform:none;">
+          <span class="badge badge-gold">Events Division</span>
+        </div>
+        <h1 class="display-xl" style="max-width:750px;margin-bottom:1.5rem;">
+          World-Class Events<br><span class="text-gradient-gold">Built in Africa,</span><br>Seen by the World
+        </h1>
+        <p class="body-lg" style="max-width:520px;margin-bottom:2.5rem;">
+          From international tournaments to high-stakes brand activations — we produce the events that put African sport on the global stage.
+        </p>
+        <a href="contact.html" class="btn btn-gold btn-lg">Discuss an Event ?</a>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal"><span class="stat-number gold" data-counter data-target="50" data-suffix="+">50+</span><span class="stat-label">Events Delivered</span></div>
+          <div class="stat-card reveal delay-2"><span class="stat-number blue" data-counter data-target="5" data-suffix="M+">5M+</span><span class="stat-label">Live Attendance</span></div>
+          <div class="stat-card reveal delay-3"><span class="stat-number gold" data-counter data-target="20">20</span><span class="stat-label">Countries</span></div>
+          <div class="stat-card reveal delay-4"><span class="stat-number blue" data-counter data-target="100" data-suffix="M+">100M+</span><span class="stat-label">TV Viewers</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event Gallery -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+          <div>
+            <div class="section-label"><span class="label-gold">Our Portfolio</span></div>
+            <h2 class="display-md reveal">Featured <span class="text-gradient-gold">Events</span></h2>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="tournament">Tournaments</button>
+            <button class="filter-btn" data-filter="conference">Conferences</button>
+            <button class="filter-btn" data-filter="activation">Activations</button>
+          </div>
+        </div>
+        <div class="events-masonry">
+          <div class="event-card reveal" data-category="tournament">
+            <div class="event-card-img" style="background:linear-gradient(135deg,#0a1628,#0d2a4d);aspect-ratio:16/7;position:relative;display:flex;align-items:center;justify-content:center;">
+              <img src="assets/images/events_bg.png" alt="G1 Football Cup" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.4;">
+              <div class="event-card-overlay"></div>
+              <div class="event-card-body">
+                <div class="event-card-date">March 2024 · Nairobi, Kenya</div>
+                <div class="event-card-title">G1 Football Cup</div>
+                <div class="event-card-location"><i class="fa-solid fa-location-dot"></i> Kasarani Stadium · 60,000 capacity</div>
+              </div>
+            </div>
+          </div>
+          <div class="event-card reveal delay-2" data-category="conference">
+            <div style="background:linear-gradient(135deg,#1a1200,#2d1f00);aspect-ratio:3/2;position:relative;border-radius:var(--radius-xl);overflow:hidden;display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:5rem;opacity:0.5;"><i class="fa-solid fa-microphone"></i></div>
+              <div class="event-card-overlay"></div>
+              <div class="event-card-body">
+                <div class="event-card-date">October 2024 · Lagos, Nigeria</div>
+                <div class="event-card-title">Africa Sports Business Summit</div>
+                <div class="event-card-location"><i class="fa-solid fa-location-dot"></i> Eko Convention Centre</div>
+              </div>
+            </div>
+          </div>
+          <div class="event-card reveal delay-3" data-category="activation">
+            <div style="background:linear-gradient(135deg,#0d1228,#1a1060);aspect-ratio:3/2;position:relative;border-radius:var(--radius-xl);overflow:hidden;display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:5rem;opacity:0.5;"><i class="fa-solid fa-tent"></i></div>
+              <div class="event-card-overlay"></div>
+              <div class="event-card-body">
+                <div class="event-card-date">June 2024 · Accra, Ghana</div>
+                <div class="event-card-title">TotalEnergies Fan Fest</div>
+                <div class="event-card-location"><i class="fa-solid fa-location-dot"></i> Independence Square</div>
+              </div>
+            </div>
+          </div>
+          <div class="event-card reveal delay-4" data-category="tournament">
+            <div style="background:linear-gradient(135deg,#0a1a0a,#0f3010);aspect-ratio:3/2;position:relative;border-radius:var(--radius-xl);overflow:hidden;display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:5rem;opacity:0.5;"><i class="fa-solid fa-basketball"></i></div>
+              <div class="event-card-overlay"></div>
+              <div class="event-card-body">
+                <div class="event-card-date">January 2025 · Cairo, Egypt</div>
+                <div class="event-card-title">G1 Basketball Invitational</div>
+                <div class="event-card-location"><i class="fa-solid fa-location-dot"></i> Cairo International Stadium</div>
+              </div>
+            </div>
+          </div>
+          <div class="event-card reveal delay-5" data-category="conference">
+            <div style="background:linear-gradient(135deg,#1a0a00,#3a1800);aspect-ratio:3/2;position:relative;border-radius:var(--radius-xl);overflow:hidden;display:flex;align-items:center;justify-content:center;">
+              <div style="font-size:5rem;opacity:0.5;"><i class="fa-solid fa-trophy"></i></div>
+              <div class="event-card-overlay"></div>
+              <div class="event-card-body">
+                <div class="event-card-date">April 2025 · Johannesburg, SA</div>
+                <div class="event-card-title">G1 Sports Awards Gala</div>
+                <div class="event-card-location"><i class="fa-solid fa-location-dot"></i> Sandton Convention Centre</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="section-lg" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-blue">Our Capabilities</span></div>
+          <h2 class="display-md reveal">What We <span class="text-gradient-blue">Deliver</span></h2>
+        </div>
+        <div class="capabilities-grid stagger-children">
+          <div class="capability-card">
+            <div class="capability-icon"><i class="fa-solid fa-building"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Tournament Production</h4>
+            <p class="body-sm">Full tournament management from venue to broadcast — scalable to any size.</p>
+          </div>
+          <div class="capability-card">
+            <div class="capability-icon"><i class="fa-solid fa-tv"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Broadcast & Media</h4>
+            <p class="body-sm">Multi-platform broadcast production with continental and international distribution.</p>
+          </div>
+          <div class="capability-card">
+            <div class="capability-icon"><i class="fa-solid fa-palette"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Creative Production</h4>
+            <p class="body-sm">World-class creative direction, stage design, and experiential production.</p>
+          </div>
+          <div class="capability-card">
+            <div class="capability-icon"><i class="fa-solid fa-microphone"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Conference Management</h4>
+            <p class="body-sm">Industry conferences and forums that convene Africa's sports business leaders.</p>
+          </div>
+          <div class="capability-card">
+            <div class="capability-icon"><i class="fa-solid fa-tent"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Brand Activation</h4>
+            <p class="body-sm">Immersive fan experiences and brand activations that drive emotional connection.</p>
+          </div>
+          <div class="capability-card">
+            <div class="capability-icon"><i class="fa-solid fa-lock"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Security & Operations</h4>
+            <p class="body-sm">Professional event security, logistics, and operations management at every scale.</p>
+          </div>
+          <div class="capability-card">
+            <div class="capability-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Digital Integration</h4>
+            <p class="body-sm">Event apps, live streaming, social media activation, and digital fan engagement.</p>
+          </div>
+          <div class="capability-card">
+            <div class="capability-icon"><i class="fa-solid fa-seedling"></i></div>
+            <h4 class="heading-sm" style="margin-bottom:0.5rem;">Sustainability</h4>
+            <p class="body-sm">ESG-compliant event production with carbon-neutral targets and community impact.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upcoming Events Timeline -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label"><span class="label-gold">What's Next</span></div>
+          <h2 class="display-md reveal">Upcoming <span class="text-gradient-gold">Events 2025</span></h2>
+        </div>
+        <div class="event-timeline-strip reveal">
+          <div class="event-timeline-item active">
+            <div class="event-card-date" style="font-size:0.65rem;">Feb 2025</div>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--white);margin:0.5rem 0;">G1 Athletics Open</div>
+            <div style="font-size:0.75rem;color:var(--white-muted);"><i class="fa-solid fa-location-dot"></i> Addis Ababa</div>
+          </div>
+          <div class="event-timeline-item">
+            <div class="event-card-date" style="font-size:0.65rem;">Apr 2025</div>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--white);margin:0.5rem 0;">Brand Summit Africa</div>
+            <div style="font-size:0.75rem;color:var(--white-muted);"><i class="fa-solid fa-location-dot"></i> Nairobi</div>
+          </div>
+          <div class="event-timeline-item">
+            <div class="event-card-date" style="font-size:0.65rem;">Jun 2025</div>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--white);margin:0.5rem 0;">G1 Football Cup 2025</div>
+            <div style="font-size:0.75rem;color:var(--white-muted);"><i class="fa-solid fa-location-dot"></i> Lagos</div>
+          </div>
+          <div class="event-timeline-item">
+            <div class="event-card-date" style="font-size:0.65rem;">Sep 2025</div>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--white);margin:0.5rem 0;">Creator Fest Africa</div>
+            <div style="font-size:0.75rem;color:var(--white-muted);"><i class="fa-solid fa-location-dot"></i> Accra</div>
+          </div>
+          <div class="event-timeline-item">
+            <div class="event-card-date" style="font-size:0.65rem;">Nov 2025</div>
+            <div style="font-weight:600;font-size:0.9rem;color:var(--white);margin:0.5rem 0;">G1 Sports Awards</div>
+            <div style="font-size:0.75rem;color:var(--white-muted);"><i class="fa-solid fa-location-dot"></i> Cape Town</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <h2 class="display-md reveal" style="margin-bottom:1.5rem;">Let's Create<br><span class="text-gradient-gold">Something Memorable</span></h2>
+        <p class="body-lg reveal delay-2" style="max-width:480px;margin:0 auto 2.5rem;">Whether you're hosting, sponsoring, or attending — bring your vision to our events team.</p>
+        <a href="contact.html" class="btn btn-gold btn-lg reveal delay-3">Discuss Your Event ?</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

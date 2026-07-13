@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Group One Sports + Entertainment — Building Africa's Sports & Entertainment Ecosystems. We design, build and scale sports-led ecosystems that unlock commercial value for brands, sustainable careers for talent, and long-term infrastructure for Africa.">
+  <meta name="keywords" content="African sports, entertainment, talent management, brand partnerships, sports ecosystem, Africa, sports business">
+  <meta name="author" content="Group One Sports + Entertainment">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Group One Sports + Entertainment">
+  <meta property="og:description" content="Building Africa's Sports & Entertainment Ecosystems">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero_stadium.png">
+  <meta property="og:url" content="https://grouponesports.com">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Group One Sports + Entertainment">
+  <meta name="twitter:description" content="Building Africa's Sports & Entertainment Ecosystems">
+  <meta name="twitter:image" content="assets/images/hero_stadium.png">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Group One Sports + Entertainment",
+    "description": "Building Africa's Sports & Entertainment Ecosystems",
+    "url": "https://grouponesports.com",
+    "logo": "https://grouponesports.com/assets/images/main-logo.png",
+    "sameAs": ["https://linkedin.com", "https://twitter.com"],
+    "address": {"@type": "PostalAddress", "addressContinent": "Africa"},
+    "foundingDate": "2020"
+  }
+  </script>
+
+  <title>Group One Sports + Entertainment | Building Africa's Ecosystems</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    /* ── Hero Video Overlay Image ── */
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image: url('assets/images/hero_stadium.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+    }
+
+    /* ── Featured Section ── */
+    .featured-insight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.5rem;
+    }
+    .featured-insight-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    /* ── Why Africa Section ── */
+    .why-africa {
+      background: var(--charcoal-2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .africa-data-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .africa-data-card {
+      padding: 2rem;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+      transition: all var(--duration-slow) var(--ease-out);
+    }
+
+    .africa-data-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow-gold);
+      transform: translateY(-4px);
+    }
+
+    .africa-data-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--electric-blue));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--duration-slow);
+    }
+
+    .africa-data-card:hover::before { transform: scaleX(1); }
+
+    /* ── Testimonial Strip ── */
+    .testimonial-strip {
+      background: linear-gradient(135deg, var(--charcoal-3), var(--charcoal-4));
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 4rem 0;
+    }
+
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.5vw, 2rem);
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.5;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .testimonial-author {
+      text-align: center;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Africa SVG map container */
+    .africa-map-svg {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .africa-map-svg svg {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 30px rgba(0, 102, 255, 0.2));
+    }
+
+    @media (max-width: 900px) {
+      .featured-insight-grid { grid-template-columns: 1fr; }
+      .africa-data-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .africa-data-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Components injected by JS -->
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════ -->
+    <section class="hero" id="hero">
+      <!-- Background -->
+      <div class="hero-video-bg">
+        <!-- Replace src with actual video file when available -->
+        <!-- <video autoplay muted loop playsinline src="assets/video/hero.mp4"></video> -->
+      </div>
+      <div class="hero-bg-image" data-gsap-parallax="0.15"></div>
+      <div class="hero-gradient-bg"></div>
+      <div class="hero-grid-lines"></div>
+      <div class="hero-noise"></div>
+
+      <!-- Floating orbs -->
+      <div class="orb orb-blue hero-orb-1"></div>
+      <div class="orb orb-gold hero-orb-2"></div>
+
+      <!-- Gradient fades -->
+      <div class="hero-fade-top"></div>
+      <div class="hero-fade-bottom"></div>
+
+      <!-- Content -->
+      <div class="hero-content container" style="display:flex; flex-direction:column; min-height:90vh; justify-content: center; padding-top:calc(var(--nav-height) + 2rem); padding-bottom:4rem;">
+        <div class="hero-eyebrow">
+          <span class="badge badge-blue">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="var(--electric-blue)"><circle cx="4" cy="4" r="4"/></svg>
+            Africa's Premier Ecosystem Builder
+          </span>
+          <span class="label" style="color:var(--white-muted);">Est. 2020</span>
+        </div>
+
+        <h1 class="hero-headline display-hero" style="max-width:900px; margin-bottom: 1.25rem;">
+          <span class="hero-headline-line">Building</span>
+          <span class="hero-headline-line text-gradient-hero">Africa's</span>
+          <span class="hero-headline-line">Sports &amp;</span>
+          <span class="hero-headline-line">Entertainment</span>
+          <span class="hero-headline-line" style="color:var(--gold);">Ecosystems</span>
+        </h1>
+
+        <p class="hero-sub body-lg" style="max-width:560px; margin-bottom: 2rem;">
+          Group One designs, builds and scales sports-led ecosystems that unlock commercial value for brands, sustainable careers for talent, and long-term infrastructure for Africa.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="contact.html" class="btn btn-primary btn-lg" id="cta-partner">
+            Partner With Us
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="ecosystem.html" class="btn btn-outline btn-lg" id="cta-ecosystem">
+            Explore Our Ecosystem
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-indicator-line">
+          <div class="scroll-indicator-dot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         BRAND TICKER
+    ═══════════════════════════════ -->
+    <div class="brand-ticker">
+      <div class="ticker-wrap">
+        <div class="ticker-track">
+          <div class="ticker-item">
+            <span class="brand-ticker-item">Athlete Management</span>
+            <span class="ticker-sep"></span>
+            <span class="brand-ticker-item">Brand Partnerships</span>
+            <span class="ticker-sep"></span>
+            <span class="brand-ticker-item">Sports Technology</span>
+            <span class="ticker-sep"></span>
+            <span class="brand-ticker-item">Event Production</span>
+            <span class="ticker-sep"></span>
+            <span class="brand-ticker-item">Media Rights</span>
+            <span class="ticker-sep"></span>
+            <span class="brand-ticker-item">Creator Economy</span>
+            <span class="ticker-sep"></span>
+            <span class="brand-ticker-item">Talent Representation</span>
+            <span class="ticker-sep"></span>
+            <span class="brand-ticker-item">African Markets</span>
+            <span class="ticker-sep"></span>
+            <span class="brand-ticker-item">Sponsorship Strategy</span>
+            <span class="ticker-sep"></span>
+            <span class="brand-ticker-item">Digital Platforms</span>
+            <span class="ticker-sep"></span>
+          </div>
+          <!-- Cloned by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         STATS BAR
+    ═══════════════════════════════ -->
+    <section class="stats-bar">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <span class="stat-number blue" data-counter data-target="250" data-suffix="+">0+</span>
+            <span class="stat-label">Athletes Represented</span>
+          </div>
+          <div class="stat-card reveal delay-2">
+            <span class="stat-number gold" data-counter data-target="54" data-suffix="">0</span>
+            <span class="stat-label">African Countries Reached</span>
+          </div>
+          <div class="stat-card reveal delay-3">
+            <span class="stat-number blue" data-counter data-target="120" data-suffix="M+">0M+</span>
+            <span class="stat-label">Audience Impressions</span>
+          </div>
+          <div class="stat-card reveal delay-4">
+            <span class="stat-number gold" data-counter data-target="85" data-suffix="+">0+</span>
+            <span class="stat-label">Brand Partnerships</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         ECOSYSTEM OVERVIEW
+    ═══════════════════════════════ -->
+    <section class="section-lg" id="ecosystem-overview">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">
+            <span class="label-blue">What We Build</span>
+          </div>
+          <h2 class="display-lg reveal">The Four<br>Pillars of<br><span class="text-gradient-blue">Our Ecosystem</span></h2>
+          <p class="body-lg reveal delay-2" style="max-width:500px; margin-top:1rem;">Every pillar is designed to reinforce the others, creating a self-sustaining sports economy across Africa.</p>
+        </div>
+
+        <div class="ecosystem-grid">
+          <!-- Talent -->
+          <a href="talent.html" class="ecosystem-card reveal">
+            <span class="ecosystem-card-number">01</span>
+            <div class="ecosystem-card-icon"><i class="fa-solid fa-trophy"></i></div>
+            <span class="ecosystem-card-label">Pillar One</span>
+            <h3>Talent</h3>
+            <p>Comprehensive athlete and creator management, representation, and career development for Africa's next generation of stars.</p>
+            <div class="ecosystem-card-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </a>
+
+          <!-- Brand Partnerships -->
+          <a href="partnerships.html" class="ecosystem-card gold-variant reveal delay-2">
+            <span class="ecosystem-card-number">02</span>
+            <div class="ecosystem-card-icon"><i class="fa-solid fa-handshake"></i></div>
+            <span class="ecosystem-card-label">Pillar Two</span>
+            <h3>Brand Partnerships</h3>
+            <p>Connecting global brands with Africa's most powerful audiences through strategic sponsorships, rights packaging, and activation campaigns.</p>
+            <div class="ecosystem-card-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </a>
+
+          <!-- Platforms -->
+          <a href="platforms.html" class="ecosystem-card gold-variant reveal delay-3">
+            <span class="ecosystem-card-number">03</span>
+            <div class="ecosystem-card-icon"><i class="fa-solid fa-laptop"></i></div>
+            <span class="ecosystem-card-label">Pillar Three</span>
+            <h3>Platforms</h3>
+            <p>Proprietary digital tools — talent databases, performance analytics, marketplaces, and university pathways — powering the ecosystem.</p>
+            <div class="ecosystem-card-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </a>
+
+          <!-- Events -->
+          <a href="events.html" class="ecosystem-card reveal delay-4">
+            <span class="ecosystem-card-number">04</span>
+            <div class="ecosystem-card-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <span class="ecosystem-card-label">Pillar Four</span>
+            <h3>Events</h3>
+            <p>World-class tournament production, brand activation experiences, and sports conferences that draw global attention to African talent.</p>
+            <div class="ecosystem-card-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </a>
+        </div>
+
+        <div class="text-center mt-12">
+          <a href="ecosystem.html" class="btn btn-outline-blue btn-lg">Explore Full Ecosystem →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="container"><div class="divider-blue"></div></div>
+
+    <!-- ═══════════════════════════════
+         WHY AFRICA
+    ═══════════════════════════════ -->
+    <section class="section-lg why-africa" id="why-africa">
+      <div class="orb orb-gold" style="width:400px;height:400px;top:-100px;right:-100px;opacity:0.15;"></div>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label gold">
+            <span class="label-gold">The Opportunity</span>
+          </div>
+          <h2 class="display-lg reveal">Why Africa Is<br>The World's<br><span class="text-gradient-gold">Biggest Stage</span></h2>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:4rem; align-items:center;" class="map-container">
+          <!-- Data Cards -->
+          <div>
+            <div class="africa-data-grid">
+              <div class="africa-data-card reveal">
+                <div class="stat-number gold" data-counter data-target="1.4" data-suffix="B" data-decimals="1">1.4B</div>
+                <div class="stat-label" style="margin-top:0.5rem;">Population</div>
+                <p class="body-sm" style="margin-top:0.5rem;">Youngest continent on earth — 70% under 30</p>
+              </div>
+              <div class="africa-data-card reveal delay-2">
+                <div class="stat-number blue" data-counter data-target="6.5" data-suffix="%" data-decimals="1">6.5%</div>
+                <div class="stat-label" style="margin-top:0.5rem;">GDP Growth</div>
+                <p class="body-sm" style="margin-top:0.5rem;">Fastest growing consumer markets</p>
+              </div>
+              <div class="africa-data-card reveal delay-3">
+                <div class="stat-number gold" data-counter data-target="700" data-suffix="M+">700M+</div>
+                <div class="stat-label" style="margin-top:0.5rem;">Internet Users</div>
+                <p class="body-sm" style="margin-top:0.5rem;">By 2030 — mobile-first generation</p>
+              </div>
+              <div class="africa-data-card reveal delay-4">
+                <div class="stat-number blue" data-counter data-target="2" data-suffix="Bn" data-decimals="0">$2Bn</div>
+                <div class="stat-label" style="margin-top:0.5rem;">Sports Market</div>
+                <p class="body-sm" style="margin-top:0.5rem;">And rapidly expanding</p>
+              </div>
+              <div class="africa-data-card reveal delay-5">
+                <div class="stat-number gold" data-counter data-target="54">54</div>
+                <div class="stat-label" style="margin-top:0.5rem;">Nations</div>
+                <p class="body-sm" style="margin-top:0.5rem;">One unified sports opportunity</p>
+              </div>
+              <div class="africa-data-card reveal delay-6">
+                <div class="stat-number blue" data-counter data-target="500" data-suffix="M+">500M+</div>
+                <div class="stat-label" style="margin-top:0.5rem;">Sports Fans</div>
+                <p class="body-sm" style="margin-top:0.5rem;">Passionate, engaged audiences</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Africa Map Visual -->
+          <div class="africa-map-svg reveal-right">
+            <!-- Simplified Africa SVG with glow dots -->
+            <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#0066ff;stop-opacity:0.3"/>
+                  <stop offset="100%" style="stop-color:#c9a84c;stop-opacity:0.3"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <!-- Africa silhouette path (simplified) -->
+              <path d="M160,20 L190,15 L220,20 L250,30 L270,50 L275,80 L280,100 L285,120 L290,150 L285,180 L290,210 L300,240 L310,270 L315,300 L320,330 L310,360 L290,390 L260,420 L230,445 L200,460 L175,455 L155,440 L130,410 L110,380 L100,350 L95,320 L100,290 L95,260 L100,230 L105,200 L100,170 L95,140 L100,110 L110,80 L125,55 L140,35 Z"
+                fill="url(#mapGrad)" stroke="rgba(0,102,255,0.4)" stroke-width="1.5" filter="url(#glow)"/>
+
+              <!-- City Dots with animation -->
+              <!-- Cairo -->
+              <circle cx="210" cy="80" r="5" fill="#0066ff" class="map-dot-svg">
+                <animate attributeName="r" values="4;7;4" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="210" cy="80" r="12" fill="none" stroke="#0066ff" stroke-width="1" opacity="0.3">
+                <animate attributeName="r" values="8;18;8" dur="2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0;0.4" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <text x="218" y="84" fill="rgba(248,248,248,0.7)" font-size="10" font-family="Inter">Cairo</text>
+
+              <!-- Lagos -->
+              <circle cx="145" cy="265" r="5" fill="#c9a84c">
+                <animate attributeName="r" values="4;7;4" dur="2.5s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="145" cy="265" r="12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.3">
+                <animate attributeName="r" values="8;18;8" dur="2.5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
+              </circle>
+              <text x="153" y="269" fill="rgba(248,248,248,0.7)" font-size="10" font-family="Inter">Lagos</text>
+
+              <!-- Nairobi -->
+              <circle cx="250" cy="300" r="5" fill="#0066ff">
+                <animate attributeName="r" values="4;7;4" dur="3s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="250" cy="300" r="12" fill="none" stroke="#0066ff" stroke-width="1" opacity="0.3">
+                <animate attributeName="r" values="8;18;8" dur="3s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0;0.4" dur="3s" repeatCount="indefinite"/>
+              </circle>
+              <text x="258" y="304" fill="rgba(248,248,248,0.7)" font-size="10" font-family="Inter">Nairobi</text>
+
+              <!-- Johannesburg -->
+              <circle cx="220" cy="400" r="5" fill="#c9a84c">
+                <animate attributeName="r" values="4;7;4" dur="2.2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="220" cy="400" r="12" fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.3">
+                <animate attributeName="r" values="8;18;8" dur="2.2s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0.4;0;0.4" dur="2.2s" repeatCount="indefinite"/>
+              </circle>
+              <text x="155" y="404" fill="rgba(248,248,248,0.7)" font-size="10" font-family="Inter">Johannesburg</text>
+
+              <!-- Accra -->
+              <circle cx="130" cy="250" r="4" fill="#0066ff">
+                <animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite"/>
+              </circle>
+              <text x="100" y="247" fill="rgba(248,248,248,0.5)" font-size="9" font-family="Inter">Accra</text>
+
+              <!-- Dar es Salaam -->
+              <circle cx="265" cy="330" r="4" fill="#c9a84c">
+                <animate attributeName="r" values="3;6;3" dur="2.7s" repeatCount="indefinite"/>
+              </circle>
+              <text x="273" y="334" fill="rgba(248,248,248,0.5)" font-size="9" font-family="Inter">Dar es Salaam</text>
+
+              <!-- Connection lines -->
+              <line x1="210" y1="80" x2="145" y2="265" stroke="rgba(0,102,255,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+              <line x1="145" y1="265" x2="250" y2="300" stroke="rgba(201,168,76,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+              <line x1="250" y1="300" x2="220" y2="400" stroke="rgba(0,102,255,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+              <line x1="130" y1="250" x2="145" y2="265" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+              <line x1="265" y1="330" x2="250" y2="300" stroke="rgba(0,102,255,0.15)" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         TESTIMONIAL STRIP
+    ═══════════════════════════════ -->
+    <div class="testimonial-strip">
+      <div class="container">
+        <p class="label-blue text-center" style="margin-bottom:1.5rem;">What They Say</p>
+        <blockquote class="testimonial-quote reveal">
+          "Group One has fundamentally changed how global brands approach African sports markets. They don't just open doors — they build entire stadiums."
+        </blockquote>
+        <div class="testimonial-author reveal delay-2">
+          <span class="label-gold">Sarah Mensah</span>
+          <span class="body-sm">VP Marketing, Fortune 500 Sports Brand</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         FEATURED INSIGHTS
+    ═══════════════════════════════ -->
+    <section class="section-lg" id="insights-preview">
+      <div class="container">
+        <div class="section-header" style="display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <div class="section-label">
+              <span class="label-blue">Latest Insights</span>
+            </div>
+            <h2 class="display-md reveal">From Our<br>Experts</h2>
+          </div>
+          <a href="insights.html" class="btn btn-ghost">View All Insights →</a>
+        </div>
+
+        <div class="featured-insight-grid">
+          <!-- Hero insight -->
+          <a href="insights.html" class="insight-card reveal">
+            <div class="insight-card-img-wrap">
+              <img src="assets/images/events_bg.png" alt="Africa Sports Economy 2025" class="insight-card-img" loading="lazy">
+            </div>
+            <div class="insight-card-body">
+              <div class="insight-card-meta">
+                <span class="badge badge-blue">Sports Business</span>
+                <span class="body-sm">June 2025</span>
+              </div>
+              <h3 style="font-size:1.35rem;">The Africa Sports Economy: Why 2025 is the Defining Year for Global Brands</h3>
+              <p class="body-sm" style="margin-top:0.5rem;">A comprehensive analysis of Africa's $2B sports market and the unprecedented brand opportunities emerging from the continent's youth population boom.</p>
+              <span class="insight-card-link">Read Report <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <!-- Side insights -->
+          <div class="featured-insight-side">
+            <a href="insights.html" class="insight-card reveal delay-2" style="display:flex; flex-direction:row; gap:0;">
+              <div class="insight-card-img-wrap" style="flex:0 0 140px; aspect-ratio:1;">
+                <img src="assets/images/talent_hero.png" alt="Athlete Monetization" class="insight-card-img" style="height:100%;" loading="lazy">
+              </div>
+              <div class="insight-card-body">
+                <div class="insight-card-meta">
+                  <span class="badge badge-gold">Talent</span>
+                </div>
+                <h3 style="font-size:1rem;">How African Athletes Can Maximize Commercial Value in 2025</h3>
+                <span class="insight-card-link" style="font-size:0.75rem;">Read More <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </a>
+            <a href="insights.html" class="insight-card reveal delay-3" style="display:flex; flex-direction:row; gap:0;">
+              <div class="insight-card-img-wrap" style="flex:0 0 140px; aspect-ratio:1;">
+                <img src="assets/images/about_vision.png" alt="Digital Platforms" class="insight-card-img" style="height:100%;" loading="lazy">
+              </div>
+              <div class="insight-card-body">
+                <div class="insight-card-meta">
+                  <span class="badge badge-blue">Technology</span>
+                </div>
+                <h3 style="font-size:1rem;">The Digital Platforms Reshaping African Sports Infrastructure</h3>
+                <span class="insight-card-link" style="font-size:0.75rem;">Read More <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════
+         CTA SECTION
+    ═══════════════════════════════ -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="orb orb-blue" style="width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.06;"></div>
+      <div class="container" style="position:relative; z-index:1;">
+        <div class="section-label" style="justify-content:center; margin-bottom:2rem;">
+          <span class="label-gold">Ready to Build Together?</span>
+        </div>
+        <h2 class="display-xl text-center reveal" style="max-width:800px; margin:0 auto 2rem;">
+          Join Africa's<br><span class="text-gradient-gold">Ecosystem</span>
+        </h2>
+        <p class="body-lg text-center reveal delay-2" style="max-width:560px; margin:0 auto 3rem;">
+          Whether you're a brand seeking African audiences, a talent ready to scale, or an investor looking for the continent's next big play — we're your strategic partner.
+        </p>
+        <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;" class="reveal delay-3">
+          <a href="contact.html" class="btn btn-gold btn-lg" id="cta-bottom-partner">Partner With Us</a>
+          <a href="about.html" class="btn btn-outline btn-lg" id="cta-bottom-about">Learn Our Story</a>
+        </div>
+
+        <!-- Trust logos -->
+        <div style="margin-top:5rem; text-align:center;">
+          <p class="label" style="margin-bottom:2rem;">Trusted by Leading Organizations</p>
+          <div style="display:flex; justify-content:center; align-items:center; gap:3rem; flex-wrap:wrap; opacity:0.45;" class="reveal delay-4">
+            <span style="font-family:var(--font-display); font-size:1.2rem; letter-spacing:0.15em;">SPORT KENYA</span>
+            <span style="font-family:var(--font-display); font-size:1.2rem; letter-spacing:0.15em;">AFRICA FOOTBALL</span>
+            <span style="font-family:var(--font-display); font-size:1.2rem; letter-spacing:0.15em;">NIKEAFRICA</span>
+            <span style="font-family:var(--font-display); font-size:1.2rem; letter-spacing:0.15em;">TOTALENERGIES</span>
+            <span style="font-family:var(--font-display); font-size:1.2rem; letter-spacing:0.15em;">CANAL+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

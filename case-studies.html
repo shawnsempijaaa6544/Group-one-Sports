@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case Studies — Group One Sports impact numbers, business outcomes, and client success stories across Africa's sports ecosystem.">
+  <meta property="og:title" content="Case Studies | Group One Sports + Entertainment">
+  <title>Case Studies | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .case-studies-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .case-studies-grid .case-card:first-child {
+      grid-column: 1 / -1;
+    }
+    .case-hero-card {
+      background: var(--charcoal-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 500px;
+      transition: all var(--duration-slow);
+    }
+    .case-hero-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow-gold);
+    }
+    .case-hero-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .case-hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--duration-slow);
+    }
+    .case-hero-card:hover .case-hero-img-wrap img { transform: scale(1.04); }
+    .case-hero-body {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .testimonial-card {
+      background: var(--charcoal-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      position: relative;
+      transition: all var(--duration-mid);
+    }
+    .testimonial-card:hover {
+      border-color: var(--border-blue);
+      box-shadow: var(--shadow-blue);
+    }
+    .testimonial-card::before {
+      content: '"';
+      font-family: var(--font-serif);
+      font-size: 6rem;
+      line-height: 0.8;
+      color: var(--electric-blue);
+      opacity: 0.2;
+      position: absolute;
+      top: 1.5rem;
+      left: 2rem;
+    }
+    @media (max-width: 900px) {
+      .case-studies-grid { grid-template-columns: 1fr; }
+      .case-studies-grid .case-card:first-child { grid-column: 1; }
+      .case-hero-card { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="page-hero section-xl" style="background:linear-gradient(160deg,var(--charcoal),var(--black));min-height:55vh;position:relative;overflow:hidden;">
+      <div class="orb orb-gold" style="width:500px;height:500px;top:-100px;right:10%;opacity:0.1;"></div>
+      <div class="hero-fade-bottom"></div>
+      <div class="container page-hero-content">
+        <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-gold">Portfolio</span></div>
+        <h1 class="display-xl" style="max-width:750px;">
+          Results That<br><span class="text-gradient-gold">Speak</span> for<br>Themselves
+        </h1>
+        <p class="body-lg" style="max-width:520px;margin-top:1.5rem;">Real impact. Measurable outcomes. Business results that change the trajectory of brands, athletes, and sports economies across Africa.</p>
+      </div>
+    </section>
+
+    <!-- Featured Case Study -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label"><span class="label-gold">Featured Case Study</span></div>
+          <h2 class="display-md reveal">How We Took a Brand<br><span class="text-gradient-gold">From Zero to Icon</span></h2>
+        </div>
+        <div class="case-hero-card reveal">
+          <div class="case-hero-img-wrap">
+            <img src="assets/images/events_bg.png" alt="TotalEnergies Case Study">
+            <div style="position:absolute;inset:0;background:linear-gradient(to right,transparent,rgba(5,5,5,0.3));"></div>
+          </div>
+          <div class="case-hero-body">
+            <span class="badge badge-gold" style="margin-bottom:1.5rem;">Brand Partnership</span>
+            <h3 class="heading-lg" style="margin-bottom:1rem;">TotalEnergies: Owning African Football</h3>
+            <p class="body-md">TotalEnergies came to us with a mandate: become synonymous with African football. 18 months later, they are the continent's most recognized sports sponsor.</p>
+            <div class="case-metrics" style="margin:1.5rem 0;">
+              <div>
+                <div class="case-metric-label">Brand Recall</div>
+                <div class="case-metric-value" data-counter data-target="340" data-suffix="%">340%</div>
+              </div>
+              <div>
+                <div class="case-metric-label">Digital Reach</div>
+                <div class="case-metric-value" data-counter data-target="120" data-suffix="M">120M</div>
+              </div>
+              <div>
+                <div class="case-metric-label">ROI</div>
+                <div class="case-metric-value" data-counter data-target="450" data-suffix="%">450%</div>
+              </div>
+            </div>
+            <a href="#" class="btn btn-gold">Read Full Case Study ?</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies Grid -->
+    <section class="section-lg" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label"><span class="label-blue">More Case Studies</span></div>
+          <h2 class="display-md reveal">Impact <span class="text-gradient-blue">Across Africa</span></h2>
+        </div>
+        <div class="case-studies-grid">
+          <div class="case-card reveal">
+            <div class="case-card-img-wrap">
+              <div style="background:linear-gradient(135deg,#0d1a2d,#0d2a4d);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:4rem;"><i class="fa-solid fa-futbol"></i></div>
+            </div>
+            <div class="case-card-body">
+              <span class="badge badge-blue" style="margin-bottom:1rem;">Athlete Management</span>
+              <h3 class="heading-md" style="margin-bottom:0.75rem;">From League Player to International Icon</h3>
+              <p class="body-sm">How we transformed a Ghana Premier League midfielder into a European club signing and brand endorsement machine.</p>
+              <div class="case-metrics">
+                <div><div class="case-metric-label">Transfer Fee</div><div class="case-metric-value" data-counter data-target="5" data-suffix="M">$5M</div></div>
+                <div><div class="case-metric-label">Endorsements</div><div class="case-metric-value" data-counter data-target="3">3</div></div>
+                <div><div class="case-metric-label">Social Growth</div><div class="case-metric-value" data-counter data-target="800" data-suffix="%">800%</div></div>
+              </div>
+              <a href="#" class="btn btn-ghost btn-sm" style="margin-top:1rem;">Read Case Study ?</a>
+            </div>
+          </div>
+          <div class="case-card reveal delay-2">
+            <div class="case-card-img-wrap">
+              <div style="background:linear-gradient(135deg,#1a1200,#2d1f00);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:4rem;"><i class="fa-solid fa-building"></i></div>
+            </div>
+            <div class="case-card-body">
+              <span class="badge badge-gold" style="margin-bottom:1rem;">Event Production</span>
+              <h3 class="heading-md" style="margin-bottom:0.75rem;">G1 Football Cup: Africa's Biggest Club Tournament</h3>
+              <p class="body-sm">Building East Africa's premier inter-club football tournament from concept to continental broadcast in under 12 months.</p>
+              <div class="case-metrics">
+                <div><div class="case-metric-label">Attendance</div><div class="case-metric-value" data-counter data-target="240" data-suffix="K">240K</div></div>
+                <div><div class="case-metric-label">TV Viewers</div><div class="case-metric-value" data-counter data-target="12" data-suffix="M">12M</div></div>
+                <div><div class="case-metric-label">Sponsors</div><div class="case-metric-value" data-counter data-target="8">8</div></div>
+              </div>
+              <a href="#" class="btn btn-ghost btn-sm" style="margin-top:1rem;">Read Case Study ?</a>
+            </div>
+          </div>
+          <div class="case-card reveal delay-3">
+            <div class="case-card-img-wrap">
+              <div style="background:linear-gradient(135deg,#0a0d1a,#1a1040);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:4rem;"><i class="fa-solid fa-chart-column"></i></div>
+            </div>
+            <div class="case-card-body">
+              <span class="badge badge-blue" style="margin-bottom:1rem;">Platform</span>
+              <h3 class="heading-md" style="margin-bottom:0.75rem;">Powering a National Football Federation's Digital Transformation</h3>
+              <p class="body-sm">Full digital infrastructure rollout for a major African football federation — talent database, analytics, and fan engagement in 6 months.</p>
+              <div class="case-metrics">
+                <div><div class="case-metric-label">Time to Launch</div><div class="case-metric-value">6 Mos</div></div>
+                <div><div class="case-metric-label">Profiles Added</div><div class="case-metric-value" data-counter data-target="8000" data-suffix="+">8K+</div></div>
+                <div><div class="case-metric-label">Fan Growth</div><div class="case-metric-value" data-counter data-target="200" data-suffix="%">200%</div></div>
+              </div>
+              <a href="#" class="btn btn-ghost btn-sm" style="margin-top:1rem;">Read Case Study ?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-blue">What Clients Say</span></div>
+          <h2 class="display-md reveal">Client <span class="text-gradient-blue">Testimonials</span></h2>
+        </div>
+        <div class="grid-3 stagger-children">
+          <div class="testimonial-card">
+            <p class="body-md" style="position:relative;z-index:1;margin-top:1.5rem;">"Group One didn't just deliver a sponsorship — they built us a complete brand presence across African football. The ROI exceeded every expectation."</p>
+            <div style="margin-top:1.5rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
+              <div style="font-weight:700;color:var(--white);">Michael Adebayo</div>
+              <div class="body-sm">VP Sponsorships, TotalEnergies Africa</div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p class="body-md" style="position:relative;z-index:1;margin-top:1.5rem;">"The talent database has completely changed how we scout. We've found gems in 6 countries we'd never have discovered without Group One's platform."</p>
+            <div style="margin-top:1.5rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
+              <div style="font-weight:700;color:var(--white);">Coach Jean-Pierre Morel</div>
+              <div class="body-sm">Head of Recruitment, FC Lausanne-Sport</div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <p class="body-md" style="position:relative;z-index:1;margin-top:1.5rem;">"From zero social presence to 500K followers and three brand deals in 18 months. Group One's athlete management is in a league of its own."</p>
+            <div style="margin-top:1.5rem;border-top:1px solid var(--border-subtle);padding-top:1rem;">
+              <div style="font-weight:700;color:var(--white);">Kofi Mensah</div>
+              <div class="body-sm">Professional Footballer, Ghana</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <h2 class="display-md reveal" style="margin-bottom:1.5rem;">Ready to Write<br><span class="text-gradient-gold">Your Case Study?</span></h2>
+        <a href="contact.html" class="btn btn-gold btn-lg reveal delay-2">Let's Talk ?</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

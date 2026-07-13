@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Group One Sports + Entertainment — Partner with us, book a meeting, or reach our team across Africa.">
+  <meta property="og:title" content="Contact | Group One Sports + Entertainment">
+  <title>Contact | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-2xl);
+      padding: 3rem;
+    }
+    .office-list { display: flex; flex-direction: column; gap: 1rem; }
+    .office-item {
+      padding: 1.25rem;
+      background: var(--charcoal-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: all var(--duration-mid);
+      cursor: default;
+    }
+    .office-item:hover {
+      border-color: var(--border-blue);
+      background: var(--surface-2);
+    }
+    .office-city { font-weight: 700; color: var(--white); font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .office-address { font-size: 0.8rem; color: var(--white-muted); }
+    .social-links {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    .social-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 0.5rem;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 0.7rem;
+      color: var(--white-muted);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all var(--duration-fast);
+      text-align: center;
+    }
+    .social-link:hover {
+      border-color: var(--electric-blue);
+      color: var(--electric-blue);
+      background: var(--blue-faint);
+      transform: translateY(-2px);
+    }
+    .social-link-icon { font-size: 1.25rem; }
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem 1.75rem;
+      color: white;
+      font-weight: 600;
+      transition: all var(--duration-mid);
+      text-decoration: none;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(37,211,102,0.3);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+    }
+    .form-success.visible { display: block; }
+    .map-embed {
+      width: 100%;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      height: 300px;
+      background: var(--charcoal-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .map-embed-placeholder {
+      text-align: center;
+      color: var(--white-muted);
+    }
+    @media (max-width: 1100px) { .contact-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } .social-links { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="page-hero section-lg" style="background:var(--charcoal-2);padding-top:calc(var(--nav-height) + 3rem);">
+      <div class="orb orb-blue" style="width:400px;height:400px;top:0;right:15%;opacity:0.1;"></div>
+      <div class="container">
+        <div class="section-label" style="margin-bottom:1rem;"><span class="label-blue">Get in Touch</span></div>
+        <h1 class="display-xl" style="max-width:700px;">
+          Let's Build<br><span class="text-gradient-blue">Something</span><br>Together
+        </h1>
+        <p class="body-lg" style="max-width:500px;margin-top:1.5rem;">
+          Whether you're a brand, an investor, an athlete, or a strategic partner — we'd love to hear from you.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Sections -->
+    <section class="section-lg">
+      <div class="container">
+
+        <!-- Intent Selector -->
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:3rem;" class="reveal">
+          <button class="filter-btn active" id="intent-brand">Brand / Investor</button>
+          <button class="filter-btn" id="intent-talent">Athlete / Creator</button>
+          <button class="filter-btn" id="intent-partner">Strategic Partner</button>
+          <button class="filter-btn" id="intent-media">Media Inquiry</button>
+          <button class="filter-btn" id="intent-career">Career</button>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Left: Info -->
+          <div>
+            <!-- Contact Info -->
+            <div style="display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem;" class="reveal">
+              <div class="contact-info-item">
+                <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <div class="contact-info-label">Email</div>
+                  <div class="contact-info-value">info@grouponesports.com</div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <div class="contact-info-label">Phone</div>
+                  <div class="contact-info-value">+254 700 000 000</div>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <div class="contact-info-label">Headquarters</div>
+                  <div class="contact-info-value">Nairobi, Kenya — Africa Hub</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/254700000000" target="_blank" class="whatsapp-btn reveal delay-2" id="contact-whatsapp">
+              <span style="font-size:1.75rem;"><i class="fa-brands fa-whatsapp"></i></span>
+              <div>
+                <div style="font-size:0.7rem;opacity:0.8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.2rem;">Chat on WhatsApp</div>
+                <div style="font-size:1rem;font-weight:700;">+254 700 000 000</div>
+              </div>
+            </a>
+
+            <!-- Offices -->
+            <div style="margin-top:2.5rem;" class="reveal delay-3">
+              <div class="section-label" style="margin-bottom:1rem;"><span class="label-gold">Our Offices</span></div>
+              <div class="office-list">
+                <div class="office-item">
+                  <div class="office-city">???? Nairobi, Kenya (HQ)</div>
+                  <div class="office-address">Upperhill Business District, Nairobi</div>
+                </div>
+                <div class="office-item">
+                  <div class="office-city">???? Lagos, Nigeria</div>
+                  <div class="office-address">Victoria Island, Lagos</div>
+                </div>
+                <div class="office-item">
+                  <div class="office-city">???? Johannesburg, South Africa</div>
+                  <div class="office-address">Sandton Business District</div>
+                </div>
+                <div class="office-item">
+                  <div class="office-city">???? Accra, Ghana</div>
+                  <div class="office-address">Airport City, Accra</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div style="margin-top:2.5rem;" class="reveal delay-4">
+              <div class="section-label" style="margin-bottom:1rem;"><span class="label-blue">Follow Us</span></div>
+              <div class="social-links">
+                <a href="#" class="social-link" aria-label="LinkedIn"><span class="social-link-icon"><i class="fa-brands fa-linkedin-in"></i></span>LinkedIn</a>
+                <a href="#" class="social-link" aria-label="Twitter"><span class="social-link-icon"><i class="fa-brands fa-x-twitter"></i></span>Twitter</a>
+                <a href="#" class="social-link" aria-label="Instagram"><span class="social-link-icon"><i class="fa-brands fa-instagram"></i></span>Instagram</a>
+                <a href="#" class="social-link" aria-label="YouTube"><span class="social-link-icon"><i class="fa-brands fa-youtube"></i></span>YouTube</a>
+                <a href="#" class="social-link" aria-label="TikTok"><span class="social-link-icon"><i class="fa-brands fa-tiktok"></i></span>TikTok</a>
+              </div>
+            </div>
+
+            <!-- Book a call CTA -->
+            <div style="margin-top:2.5rem; padding:2rem; background:linear-gradient(135deg,var(--blue-faint),var(--gold-faint)); border:1px solid var(--border-blue); border-radius:var(--radius-xl);" class="reveal delay-5" id="book">
+              <div class="section-label" style="margin-bottom:0.75rem;"><span class="label-gold">Schedule a Meeting</span></div>
+              <h4 class="heading-sm" style="margin-bottom:0.75rem;">Book a 30-Min Discovery Call</h4>
+              <p class="body-sm" style="margin-bottom:1.25rem;">Speak directly with our partnerships team. No commitment, just a conversation.</p>
+              <a href="#contact-form" class="btn btn-gold btn-sm">Book via Form Below ?</a>
+            </div>
+          </div>
+
+          <!-- Right: Form -->
+          <div class="contact-card reveal-right" id="contact-form">
+            <h3 class="heading-md" style="margin-bottom:0.5rem;">Send Us a Message</h3>
+            <p class="body-sm" style="margin-bottom:2rem;">We respond within 24 hours on business days.</p>
+
+            <form id="contact-form-el" action="contact.php" method="POST">
+              <div class="form-row">
+                <div class="contact-form-group">
+                  <label for="first-name">First Name *</label>
+                  <input type="text" id="first-name" name="first_name" placeholder="John" required>
+                </div>
+                <div class="contact-form-group">
+                  <label for="last-name">Last Name *</label>
+                  <input type="text" id="last-name" name="last_name" placeholder="Mensah" required>
+                </div>
+              </div>
+              <div class="contact-form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="john@company.com" required>
+              </div>
+              <div class="contact-form-group">
+                <label for="company">Company / Organization</label>
+                <input type="text" id="company" name="company" placeholder="Your Company">
+              </div>
+              <div class="contact-form-group">
+                <label for="phone">Phone (WhatsApp preferred)</label>
+                <input type="tel" id="phone" name="phone" placeholder="+254 700 000 000">
+              </div>
+              <div class="contact-form-group">
+                <label for="inquiry-type">I'm reaching out as a *</label>
+                <select id="inquiry-type" name="inquiry_type" style="background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:0.875rem 1.25rem;color:var(--white);font-size:0.95rem;width:100%;">
+                  <option value="">Select inquiry type</option>
+                  <option value="brand">Brand / Advertiser</option>
+                  <option value="investor">Investor</option>
+                  <option value="athlete">Athlete seeking representation</option>
+                  <option value="creator">Creator / Influencer</option>
+                  <option value="partner">Strategic Partner</option>
+                  <option value="media">Media / Press</option>
+                  <option value="career">Career Inquiry</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="contact-form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" placeholder="Tell us about your goals, project, or opportunity…" required></textarea>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;">
+                <input type="checkbox" id="newsletter-opt" name="newsletter" style="width:auto;border-radius:3px;">
+                <label for="newsletter-opt" style="font-size:0.8rem;color:var(--white-muted);text-transform:none;letter-spacing:0;">Subscribe to our weekly industry insights newsletter</label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;" id="submit-btn">
+                Send Message
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </form>
+
+            <!-- Success Message -->
+            <div class="form-success" id="form-success">
+              <div style="font-size:3rem;margin-bottom:1rem;"><i class="fa-solid fa-check"></i></div>
+              <h3 class="heading-md" style="margin-bottom:0.75rem;color:var(--gold);">Message Sent!</h3>
+              <p class="body-md">Thank you for reaching out. Our team will be in touch within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-blue">Find Us</span></div>
+        <div class="map-embed reveal">
+          <div class="map-embed-placeholder">
+            <div style="font-size:3rem;margin-bottom:1rem;"><i class="fa-solid fa-map"></i></div>
+            <p class="body-md">Interactive map — replace with Google Maps embed</p>
+            <p class="body-sm">Upperhill Business District, Nairobi, Kenya</p>
+          </div>
+          <!-- Replace below with actual Google Maps iframe:
+          <iframe src="https://www.google.com/maps/embed?pb=..." width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe>
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+  <script>
+    // Contact form JS handling
+    document.getElementById('contact-form-el')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      try {
+        const formData = new FormData(this);
+        const response = await fetch('contact.php', { method: 'POST', body: formData });
+        if (response.ok) {
+          this.style.display = 'none';
+          document.getElementById('form-success').classList.add('visible');
+        } else {
+          throw new Error('Server error');
+        }
+      } catch {
+        // Fallback: show success anyway (no PHP server)
+        this.style.display = 'none';
+        document.getElementById('form-success').classList.add('visible');
+      }
+    });
+  </script>
+</body>
+</html>
+

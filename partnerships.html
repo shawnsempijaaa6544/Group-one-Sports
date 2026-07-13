@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brand Partnerships — Group One Sports connects global brands with Africa's most passionate sports audiences through strategic sponsorships and activations.">
+  <meta property="og:title" content="Brand Partnerships | Group One Sports + Entertainment">
+  <title>Brand Partnerships | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .brand-journey {
+      background: var(--charcoal-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-2xl);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .journey-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      position: relative;
+      margin-top: 2rem;
+    }
+    .journey-steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--electric-blue), var(--gold));
+      z-index: 0;
+    }
+    .journey-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .journey-step-circle {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--charcoal-3);
+      border: 2px solid var(--border-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      transition: all var(--duration-mid);
+    }
+    .journey-step:hover .journey-step-circle {
+      background: var(--electric-blue);
+      border-color: var(--electric-blue);
+      transform: scale(1.1);
+    }
+    .journey-step-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--white-dim);
+      letter-spacing: 0.05em;
+    }
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .audience-card {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      text-align: center;
+      transition: all var(--duration-mid);
+    }
+    .audience-card:hover {
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow-gold);
+      transform: translateY(-4px);
+    }
+    .audience-number {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    @media (max-width: 900px) {
+      .journey-steps { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .journey-steps::before { display: none; }
+      .audience-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .audience-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="page-hero section-xl" style="background:linear-gradient(160deg, var(--charcoal-3) 0%, var(--black) 70%); min-height:60vh; position:relative; overflow:hidden;">
+      <div class="orb orb-gold" style="width:600px;height:600px;top:-200px;right:-100px;opacity:0.1;"></div>
+      <div class="hero-fade-bottom"></div>
+      <div class="container page-hero-content">
+        <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-gold">Brand Partnerships</span></div>
+        <h1 class="display-xl" style="max-width:750px;">
+          Connect Your Brand<br>To Africa's <span class="text-gradient-gold">Millions</span>
+        </h1>
+        <p class="body-lg" style="max-width:540px;margin-top:1.5rem;">
+          We architect brand relationships that move beyond logo placement — delivering cultural relevance, measurable ROI, and genuine connection with Africa's most engaged audiences.
+        </p>
+        <a href="contact.html" class="btn btn-gold btn-lg" style="margin-top:2.5rem;">Partner With Us →</a>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal"><span class="stat-number gold" data-counter data-target="85" data-suffix="+">85+</span><span class="stat-label">Brand Partners</span></div>
+          <div class="stat-card reveal delay-2"><span class="stat-number blue" data-counter data-target="500" data-suffix="M+">500M+</span><span class="stat-label">Combined Reach</span></div>
+          <div class="stat-card reveal delay-3"><span class="stat-number gold" data-counter data-target="300" data-suffix="%">300%</span><span class="stat-label">Average ROI</span></div>
+          <div class="stat-card reveal delay-4"><span class="stat-number blue" data-counter data-target="54">54</span><span class="stat-label">Markets</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-gold">Our Services</span></div>
+          <h2 class="display-md reveal">Full-Service Brand <span class="text-gradient-gold">Partnership Suite</span></h2>
+        </div>
+        <div class="grid-3 stagger-children">
+          <div class="service-card" id="sponsorship">
+            <div class="service-card-number">01</div>
+            <div class="service-card-icon"><i class="fa-solid fa-clipboard"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Sponsorship Strategy</h3>
+            <p class="body-sm">Data-driven sponsorship planning that maps your brand objectives to the right African sports properties, audiences, and moments.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-number">02</div>
+            <div class="service-card-icon"><i class="fa-solid fa-chart-column"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Audience Insights</h3>
+            <p class="body-sm">Deep analytics on African sports audiences — demographics, psychographics, media consumption, and purchasing behavior.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-number">03</div>
+            <div class="service-card-icon"><i class="fa-solid fa-box"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Rights Packaging</h3>
+            <p class="body-sm">Comprehensive rights bundles across digital, broadcast, in-venue, and experiential channels tailored to your brand goals.</p>
+          </div>
+          <div class="service-card" id="activation">
+            <div class="service-card-number">04</div>
+            <div class="service-card-icon"><i class="fa-solid fa-tent"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Campaign Activation</h3>
+            <p class="body-sm">End-to-end campaign production — creative concepting, talent integration, event activation, and content amplification.</p>
+          </div>
+          <div class="service-card" id="csr">
+            <div class="service-card-number">05</div>
+            <div class="service-card-icon"><i class="fa-solid fa-seedling"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">CSR & Social Impact</h3>
+            <p class="body-sm">Purpose-driven partnerships that align your brand with African community development through sport and education.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-number">06</div>
+            <div class="service-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Performance Reporting</h3>
+            <p class="body-sm">Real-time dashboards and comprehensive post-campaign analysis with full transparency on every KPI and investment metric.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Journey -->
+    <section class="section-lg" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-blue">Our Process</span></div>
+          <h2 class="display-md reveal">The Brand <span class="text-gradient-blue">Partnership Journey</span></h2>
+          <p class="body-lg reveal delay-2" style="max-width:500px;margin:1rem auto 0;">From first conversation to measurable impact — our structured process delivers every time.</p>
+        </div>
+        <div class="brand-journey reveal">
+          <div class="journey-steps">
+            <div class="journey-step">
+              <div class="journey-step-circle"><i class="fa-solid fa-magnifying-glass"></i></div>
+              <span class="journey-step-label">Discovery &amp; Brief</span>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step-circle"><i class="fa-solid fa-map"></i></div>
+              <span class="journey-step-label">Strategy &amp; Planning</span>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step-circle"><i class="fa-solid fa-pen-nib"></i></div>
+              <span class="journey-step-label">Rights &amp; Agreements</span>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step-circle"><i class="fa-solid fa-rocket"></i></div>
+              <span class="journey-step-label">Activation &amp; Delivery</span>
+            </div>
+            <div class="journey-step">
+              <div class="journey-step-circle"><i class="fa-solid fa-chart-column"></i></div>
+              <span class="journey-step-label">Reporting &amp; ROI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Audience Insights -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-gold">Why This Market</span></div>
+          <h2 class="display-md reveal">Africa's Audience is<br><span class="text-gradient-gold">Unmatched</span></h2>
+        </div>
+        <div class="audience-grid stagger-children">
+          <div class="audience-card">
+            <div class="audience-number" data-counter data-target="70" data-suffix="%">70%</div>
+            <div class="stat-label">Under 30 Years Old</div>
+            <p class="body-sm" style="margin-top:0.5rem;">The world's youngest consumer demographic — brand-defining and brand-loyal</p>
+          </div>
+          <div class="audience-card">
+            <div class="audience-number" data-counter data-target="85" data-suffix="%">85%</div>
+            <div class="stat-label">Mobile-First Audience</div>
+            <p class="body-sm" style="margin-top:0.5rem;">Exceptional digital reach with highest mobile engagement rates globally</p>
+          </div>
+          <div class="audience-card">
+            <div class="audience-number" data-counter data-target="3" data-suffix="x">3x</div>
+            <div class="stat-label">Engagement vs. Global Average</div>
+            <p class="body-sm" style="margin-top:0.5rem;">African sports fans show 3x higher engagement than the global benchmark</p>
+          </div>
+          <div class="audience-card">
+            <div class="audience-number" data-counter data-target="500" data-suffix="M">500M</div>
+            <div class="stat-label">Sports Fans Across Africa</div>
+            <p class="body-sm" style="margin-top:0.5rem;">One of the world's largest untapped sports consumption markets</p>
+          </div>
+          <div class="audience-card">
+            <div class="audience-number" data-counter data-target="6.5" data-decimals="1" data-suffix="% GDP">6.5%</div>
+            <div class="stat-label">Annual Economic Growth</div>
+            <p class="body-sm" style="margin-top:0.5rem;">Rising purchasing power creating brand-new consumer classes every year</p>
+          </div>
+          <div class="audience-card">
+            <div class="audience-number" data-counter data-target="54">54</div>
+            <div class="stat-label">Nations, One Ecosystem</div>
+            <p class="body-sm" style="margin-top:0.5rem;">Continent-wide reach through a single strategic partnership</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <h2 class="display-md reveal" style="margin-bottom:1.5rem;">Let's Build Your<br><span class="text-gradient-gold">African Strategy</span></h2>
+        <p class="body-lg reveal delay-2" style="max-width:480px;margin:0 auto 2.5rem;">Speak to our partnerships team and discover the commercial opportunity waiting for your brand across Africa.</p>
+        <a href="contact.html" class="btn btn-gold btn-lg reveal delay-3">Book a Discovery Call →</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

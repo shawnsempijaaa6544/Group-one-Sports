@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Insights — Group One Sports industry reports, analysis, and expert perspectives on African sports business, technology, and marketing.">
+  <meta property="og:title" content="Insights | Group One Sports + Entertainment">
+  <title>Insights | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .insights-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+    }
+    .insights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .sidebar-widget {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+    }
+    .sidebar-widget h4 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--electric-blue);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .category-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .category-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      color: var(--white-dim);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all var(--duration-fast);
+    }
+    .category-item:hover {
+      background: var(--surface-2);
+      color: var(--white);
+    }
+    .category-item.active {
+      background: var(--blue-faint);
+      color: var(--electric-blue);
+    }
+    .category-count {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      background: var(--surface-2);
+      border-radius: var(--radius-pill);
+      color: var(--white-muted);
+    }
+    .search-bar {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      transition: border-color var(--duration-fast);
+    }
+    .search-bar:focus-within { border-color: var(--electric-blue); }
+    .search-bar input {
+      flex: 1;
+      background: var(--surface-1);
+      padding: 0.625rem 1rem;
+      font-size: 0.85rem;
+      color: var(--white);
+    }
+    .search-bar input::placeholder { color: var(--white-muted); }
+    .search-bar button {
+      background: var(--electric-blue);
+      padding: 0.625rem 1rem;
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .newsletter-widget {
+      background: linear-gradient(135deg, var(--blue-faint), var(--gold-faint));
+      border: 1px solid var(--border-blue);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+    }
+    @media (max-width: 1100px) {
+      .insights-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .insights-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="page-hero section" style="background:var(--charcoal-2);padding-top:calc(var(--nav-height) + 3rem);">
+      <div class="container">
+        <div class="section-label" style="margin-bottom:1rem;"><span class="label-blue">Knowledge Hub</span></div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+          <h1 class="display-md">Insights &amp;<br><span class="text-gradient-blue">Industry Intelligence</span></h1>
+          <div class="search-bar" style="max-width:300px;flex:1;">
+            <input type="text" placeholder="Search insights…" id="insight-search">
+            <button type="button">Search</button>
+          </div>
+        </div>
+        <div class="filter-bar" style="margin-top:2rem;">
+          <button class="filter-btn active" data-filter="all">All Topics</button>
+          <button class="filter-btn" data-filter="sports-business">Sports Business</button>
+          <button class="filter-btn" data-filter="technology">Technology</button>
+          <button class="filter-btn" data-filter="talent">Talent</button>
+          <button class="filter-btn" data-filter="marketing">Marketing</button>
+          <button class="filter-btn" data-filter="africa">African Markets</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hero Post -->
+    <section class="section">
+      <div class="container">
+        <a href="#" class="blog-hero-card reveal">
+          <div class="blog-hero-img-wrap">
+            <img src="assets/images/events_bg.png" alt="Africa Sports Economy 2025" class="blog-hero-img">
+          </div>
+          <div class="blog-hero-body">
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+              <span class="badge badge-gold">Featured Report</span>
+              <span class="badge badge-blue">Sports Business</span>
+            </div>
+            <h2 class="heading-xl" style="margin-bottom:1rem;">The Africa Sports Economy: A $50 Billion Opportunity by 2030</h2>
+            <p class="body-lg">Our flagship annual report on the state of African sports — covering talent, investment, brands, technology, and the emerging creator economy.</p>
+            <div style="display:flex;align-items:center;gap:1.5rem;margin-top:2rem;">
+              <span class="body-sm">June 2025 · 48 pages · G1 Research</span>
+              <span class="insight-card-link" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold);">Download Report <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Main Insights Layout -->
+    <section class="section">
+      <div class="container">
+        <div class="insights-layout">
+          <!-- Articles -->
+          <div>
+            <div class="section-label" style="margin-bottom:2rem;"><span class="label-blue">Latest Articles</span></div>
+            <div class="insights-grid">
+              <a href="#" class="insight-card reveal">
+                <div class="insight-card-img-wrap">
+                  <div style="background:linear-gradient(135deg,#0d1a2d,#0d2a4d);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3rem;"><i class="fa-solid fa-chart-column"></i></div>
+                </div>
+                <div class="insight-card-body">
+                  <div class="insight-card-meta"><span class="badge badge-blue">Sports Business</span><span class="body-sm">May 2025</span></div>
+                  <h3>Why Global Brands Are Betting Big on African Football in 2025</h3>
+                  <span class="insight-card-link">Read More <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+              <a href="#" class="insight-card reveal delay-2">
+                <div class="insight-card-img-wrap">
+                  <div style="background:linear-gradient(135deg,#1a1200,#2d1f00);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3rem;"><i class="fa-solid fa-person-running"></i></div>
+                </div>
+                <div class="insight-card-body">
+                  <div class="insight-card-meta"><span class="badge badge-gold">Talent</span><span class="body-sm">May 2025</span></div>
+                  <h3>The Commercial Evolution of the African Athlete</h3>
+                  <span class="insight-card-link">Read More <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+              <a href="#" class="insight-card reveal">
+                <div class="insight-card-img-wrap">
+                  <div style="background:linear-gradient(135deg,#0a0d1a,#1a1040);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3rem;"><i class="fa-solid fa-laptop"></i></div>
+                </div>
+                <div class="insight-card-body">
+                  <div class="insight-card-meta"><span class="badge badge-blue">Technology</span><span class="body-sm">Apr 2025</span></div>
+                  <h3>AI Is Transforming African Sports Scouting — Here's How</h3>
+                  <span class="insight-card-link">Read More <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+              <a href="#" class="insight-card reveal delay-2">
+                <div class="insight-card-img-wrap">
+                  <div style="background:linear-gradient(135deg,#0d2008,#1a3a10);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3rem;"><i class="fa-solid fa-earth-africa"></i></div>
+                </div>
+                <div class="insight-card-body">
+                  <div class="insight-card-meta"><span class="badge badge-gold">African Markets</span><span class="body-sm">Apr 2025</span></div>
+                  <h3>East Africa's Sports Economy: The Next Frontier for Global Capital</h3>
+                  <span class="insight-card-link">Read More <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+              <a href="#" class="insight-card reveal">
+                <div class="insight-card-img-wrap">
+                  <div style="background:linear-gradient(135deg,#1a0a1a,#2d1040);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3rem;"><i class="fa-solid fa-mobile-screen"></i></div>
+                </div>
+                <div class="insight-card-body">
+                  <div class="insight-card-meta"><span class="badge badge-blue">Marketing</span><span class="body-sm">Mar 2025</span></div>
+                  <h3>The Creator Economy: Africa's Fastest-Growing Sports Media Channel</h3>
+                  <span class="insight-card-link">Read More <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+              <a href="#" class="insight-card reveal delay-2">
+                <div class="insight-card-img-wrap">
+                  <div style="background:linear-gradient(135deg,#0a1a0a,#103020);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3rem;"><i class="fa-solid fa-trophy"></i></div>
+                </div>
+                <div class="insight-card-body">
+                  <div class="insight-card-meta"><span class="badge badge-gold">Sports Business</span><span class="body-sm">Mar 2025</span></div>
+                  <h3>AFCON 2025: What Every Brand Must Know Before the Tournament</h3>
+                  <span class="insight-card-link">Read More <i class="fa-solid fa-arrow-right"></i></span>
+                </div>
+              </a>
+            </div>
+            <div class="text-center mt-12">
+              <button class="btn btn-outline-blue">Load More Articles</button>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div style="display:flex;flex-direction:column;gap:1.5rem;">
+            <!-- Categories -->
+            <div class="sidebar-widget">
+              <h4>Browse by Topic</h4>
+              <div class="category-list">
+                <div class="category-item active">Sports Business <span class="category-count">24</span></div>
+                <div class="category-item">Technology <span class="category-count">18</span></div>
+                <div class="category-item">Talent <span class="category-count">15</span></div>
+                <div class="category-item">Marketing <span class="category-count">12</span></div>
+                <div class="category-item">African Markets <span class="category-count">20</span></div>
+                <div class="category-item">Events <span class="category-count">8</span></div>
+                <div class="category-item">Innovation <span class="category-count">10</span></div>
+              </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-widget">
+              <h4 style="color:var(--gold);font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;">G1 Weekly Briefing</h4>
+              <p class="body-sm" style="margin-bottom:1.25rem;">The African sports business intelligence you need — delivered every Monday.</p>
+              <input type="email" placeholder="Your email" style="width:100%;background:rgba(0,0,0,0.2);border:1px solid var(--border-gold);border-radius:var(--radius-pill);padding:0.625rem 1rem;color:var(--white);font-size:0.85rem;margin-bottom:0.75rem;">
+              <button class="btn btn-gold" style="width:100%;justify-content:center;">Subscribe Free</button>
+            </div>
+
+            <!-- Latest Report -->
+            <div class="sidebar-widget">
+              <h4>Latest Report</h4>
+              <div style="border-radius:var(--radius-md);overflow:hidden;margin-bottom:1rem;">
+                <img src="assets/images/about_vision.png" alt="G1 Annual Report" style="width:100%;aspect-ratio:16/9;object-fit:cover;">
+              </div>
+              <h5 style="font-size:0.95rem;font-weight:700;color:var(--white);margin-bottom:0.5rem;">Africa Sports Economy Report 2025</h5>
+              <p class="body-sm" style="margin-bottom:1rem;">48-page comprehensive analysis of Africa's $2B sports market.</p>
+              <a href="#" class="btn btn-outline-blue btn-sm" style="width:100%;justify-content:center;">Download Free ?</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

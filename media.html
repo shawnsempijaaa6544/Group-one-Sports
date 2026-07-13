@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Media Room — Group One Sports press releases, news, video gallery, photo library, and media kit downloads.">
+  <meta property="og:title" content="Media | Group One Sports + Entertainment">
+  <title>Media | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .press-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .press-item {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      transition: all var(--duration-mid);
+      cursor: pointer;
+    }
+    .press-item:hover {
+      background: var(--surface-2);
+      border-color: var(--border-mid);
+      transform: translateX(4px);
+    }
+    .press-date { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--electric-blue); margin-bottom: 0.5rem; }
+    .press-title { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; line-height: 1.4; }
+    .press-excerpt { font-size: 0.85rem; color: var(--white-muted); line-height: 1.6; }
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .video-thumb {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16/9;
+      background: var(--charcoal-3);
+      cursor: pointer;
+      transition: transform var(--duration-mid);
+    }
+    .video-thumb:hover { transform: scale(1.02); }
+    .video-thumb-overlay {
+      position: absolute; inset: 0;
+      background: rgba(5,5,5,0.5);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--duration-mid);
+    }
+    .video-thumb:hover .video-thumb-overlay { background: rgba(5,5,5,0.3); }
+    .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+    .photo-item { border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 1; background: var(--charcoal-3); cursor: pointer; transition: transform var(--duration-mid); }
+    .photo-item:hover { transform: scale(1.03); }
+    @media (max-width: 900px) {
+      .press-grid { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="page-hero section-lg" style="background:var(--charcoal-2);padding-top:calc(var(--nav-height) + 3rem);">
+      <div class="container">
+        <div class="section-label" style="margin-bottom:1rem;"><span class="label-blue">Media Room</span></div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:2rem;">
+          <h1 class="display-lg">News &amp; <span class="text-gradient-blue">Media</span></h1>
+          <a href="#media-kit" class="btn btn-primary">Download Media Kit ?</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Press Releases -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label"><span class="label-gold">Press Releases</span></div>
+          <h2 class="display-md reveal">Latest <span class="text-gradient-gold">News</span></h2>
+        </div>
+        <div class="press-grid">
+          <div class="press-item reveal">
+            <div class="press-date">June 15, 2025</div>
+            <div class="press-title">Group One Sports Secures $10M Series A Investment to Scale Pan-African Sports Ecosystem</div>
+            <div class="press-excerpt">Leading venture capital firm joins Group One's mission to build Africa's definitive sports and entertainment infrastructure platform.</div>
+            <a href="#" class="insight-card-link" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--electric-blue);margin-top:1rem;">Read Full Release</a>
+          </div>
+          <div class="press-item reveal delay-2">
+            <div class="press-date">May 28, 2025</div>
+            <div class="press-title">Group One Announces Partnership with Athletics Africa for Continental Talent Program</div>
+            <div class="press-excerpt">Historic collaboration will identify, develop and represent 500 elite track and field athletes across 54 African nations over three years.</div>
+            <a href="#" class="insight-card-link" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--electric-blue);margin-top:1rem;">Read Full Release</a>
+          </div>
+          <div class="press-item reveal">
+            <div class="press-date">April 10, 2025</div>
+            <div class="press-title">G1 Football Cup 2025 Announced — Africa's Biggest Club Tournament Returns to Lagos</div>
+            <div class="press-excerpt">The G1 Football Cup returns with 16 clubs from 8 countries, broadcast to 54 African nations and global streaming platforms.</div>
+            <a href="#" class="insight-card-link" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--electric-blue);margin-top:1rem;">Read Full Release</a>
+          </div>
+          <div class="press-item reveal delay-2">
+            <div class="press-date">March 5, 2025</div>
+            <div class="press-title">Group One Launches G1 University — Africa's First Sports Education and Scholarship Platform</div>
+            <div class="press-excerpt">New digital platform connects athletes with 25+ partner universities and 500+ scholarship opportunities across Africa and globally.</div>
+            <a href="#" class="insight-card-link" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--electric-blue);margin-top:1rem;">Read Full Release</a>
+          </div>
+        </div>
+        <div class="text-center mt-8">
+          <button class="btn btn-outline-blue">All Press Releases ?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Gallery -->
+    <section class="section-lg" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label"><span class="label-blue">Videos</span></div>
+          <h2 class="display-md reveal">Video <span class="text-gradient-blue">Highlights</span></h2>
+        </div>
+        <div class="video-grid">
+          <div class="video-thumb reveal">
+            <img src="assets/images/events_bg.png" alt="G1 Football Cup Highlights" style="width:100%;height:100%;object-fit:cover;">
+            <div class="video-thumb-overlay"><div class="play-btn"><div class="play-icon"></div></div></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:1rem;background:linear-gradient(to top,rgba(5,5,5,0.9),transparent);">
+              <div style="font-size:0.7rem;color:var(--gold);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.25rem;">Football</div>
+              <div style="font-size:0.9rem;font-weight:600;color:var(--white);">G1 Football Cup 2024 — Final Highlights</div>
+            </div>
+          </div>
+          <div class="video-thumb reveal delay-2">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#0d1a2d,#0d2a4d);display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:0.5;"><i class="fa-solid fa-person-running"></i></div>
+            <div class="video-thumb-overlay"><div class="play-btn"><div class="play-icon"></div></div></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:1rem;background:linear-gradient(to top,rgba(5,5,5,0.9),transparent);">
+              <div style="font-size:0.7rem;color:var(--gold);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.25rem;">Athletics</div>
+              <div style="font-size:0.9rem;font-weight:600;color:var(--white);">Africa Athletics Open 2024 — Best Moments</div>
+            </div>
+          </div>
+          <div class="video-thumb reveal delay-3">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1200,#2d1f00);display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:0.5;"><i class="fa-solid fa-microphone"></i></div>
+            <div class="video-thumb-overlay"><div class="play-btn"><div class="play-icon"></div></div></div>
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:1rem;background:linear-gradient(to top,rgba(5,5,5,0.9),transparent);">
+              <div style="font-size:0.7rem;color:var(--gold);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.25rem;">Conference</div>
+              <div style="font-size:0.9rem;font-weight:600;color:var(--white);">Africa Sports Business Summit 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <div class="section-label"><span class="label-gold">Photography</span></div>
+            <h2 class="display-md reveal">Photo <span class="text-gradient-gold">Library</span></h2>
+          </div>
+          <button class="btn btn-ghost">Download All ?</button>
+        </div>
+        <div class="photo-grid">
+          <div class="photo-item reveal" style="background:linear-gradient(135deg,#0d1a2d,#0d2a4d);"></div>
+          <div class="photo-item reveal delay-2" style="background:linear-gradient(135deg,#1a1200,#2d1f00);"></div>
+          <div class="photo-item reveal delay-3" style="background:linear-gradient(135deg,#0a0d1a,#1a1040);"></div>
+          <div class="photo-item reveal delay-4" style="background:linear-gradient(135deg,#0d2008,#1a3a10);"></div>
+          <div class="photo-item reveal" style="background:linear-gradient(135deg,#1a0a1a,#2d1040);"></div>
+          <div class="photo-item reveal delay-2" style="background:linear-gradient(135deg,#0a1a1a,#103030);"></div>
+          <div class="photo-item reveal delay-3" style="background:linear-gradient(135deg,#1a0a00,#3a1800);"></div>
+          <div class="photo-item reveal delay-4" style="background:linear-gradient(135deg,#0a0a1a,#1a1a40);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media Kit -->
+    <section class="section-xl cta-section" id="media-kit">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <div class="section-label" style="justify-content:center;margin-bottom:1.5rem;"><span class="label-blue">For Journalists</span></div>
+        <h2 class="display-md reveal" style="margin-bottom:1.5rem;">Download Our<br><span class="text-gradient-blue">Media Kit</span></h2>
+        <p class="body-lg reveal delay-2" style="max-width:480px;margin:0 auto 2.5rem;">Logos, brand guidelines, press photos, executive bios, and company fact sheet — everything you need.</p>
+        <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;" class="reveal delay-3">
+          <a href="#" class="btn btn-primary btn-lg">Download Media Kit (PDF)</a>
+          <a href="contact.html" class="btn btn-outline btn-lg">Press Inquiries ?</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

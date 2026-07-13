@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Group One Sports Digital Platforms — Proprietary technology powering Africa's sports ecosystem: talent database, marketplace, analytics, and university pathways.">
+  <meta property="og:title" content="Platforms | Group One Sports + Entertainment">
+  <title>Platforms | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .platform-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: clamp(4rem,8vw,8rem) 0;
+      position: relative;
+    }
+    .platform-showcase:nth-child(even) .platform-desc { order: 2; }
+    .platform-showcase:nth-child(even) .platform-mockup { order: 1; }
+    .platform-mockup {
+      background: var(--charcoal-2);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all var(--duration-slow);
+    }
+    .platform-mockup:hover {
+      border-color: var(--border-blue);
+      box-shadow: var(--shadow-blue);
+    }
+    .tech-stack-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem;
+    }
+    .tech-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1.25rem 0.75rem;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: all var(--duration-mid);
+      cursor: default;
+    }
+    .tech-item:hover {
+      background: var(--surface-2);
+      border-color: var(--border-blue);
+      transform: translateY(-3px);
+    }
+    .tech-item-icon { font-size: 1.75rem; }
+    .tech-item-name { font-size: 0.7rem; font-weight: 600; color: var(--white-muted); text-align: center; }
+    .roadmap-timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+    .roadmap-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--electric-blue), var(--gold), transparent);
+    }
+    .roadmap-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding: 1.5rem;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      transition: all var(--duration-mid);
+    }
+    .roadmap-item:hover {
+      background: var(--surface-2);
+      border-color: var(--border-blue);
+    }
+    .roadmap-item::before {
+      content: '';
+      position: absolute;
+      left: -3.25rem;
+      top: 1.5rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--electric-blue);
+      border: 2px solid var(--black);
+      box-shadow: 0 0 0 4px var(--blue-faint);
+    }
+    .roadmap-item.done::before { background: var(--gold); }
+    .roadmap-quarter {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--electric-blue);
+      margin-bottom: 0.5rem;
+    }
+    .roadmap-item.done .roadmap-quarter { color: var(--gold); }
+    @media (max-width: 900px) {
+      .platform-showcase { grid-template-columns: 1fr; }
+      .platform-showcase:nth-child(even) .platform-desc { order: 0; }
+      .platform-showcase:nth-child(even) .platform-mockup { order: 0; }
+      .tech-stack-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="page-hero section-xl" style="background:linear-gradient(160deg,#050514,var(--black));min-height:60vh;position:relative;overflow:hidden;">
+      <div class="hero-grid-lines" style="opacity:0.5;"></div>
+      <div class="orb orb-blue" style="width:700px;height:700px;top:-200px;right:-100px;opacity:0.07;"></div>
+      <div class="hero-fade-bottom"></div>
+      <div class="container page-hero-content">
+        <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-blue">Digital Platforms</span></div>
+        <h1 class="display-xl" style="max-width:700px;">
+          The Technology<br>Behind <span class="text-gradient-blue">Africa's</span><br>Sports Economy
+        </h1>
+        <p class="body-lg" style="max-width:540px;margin-top:1.5rem;">
+          Proprietary platforms that power every layer of our ecosystem — connecting talent with opportunity, brands with audiences, and data with decisions.
+        </p>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal"><span class="stat-number blue" data-counter data-target="50" data-suffix="K+">50K+</span><span class="stat-label">Talent Profiles</span></div>
+          <div class="stat-card reveal delay-2"><span class="stat-number gold" data-counter data-target="99" data-suffix="%">99%</span><span class="stat-label">Uptime</span></div>
+          <div class="stat-card reveal delay-3"><span class="stat-number blue" data-counter data-target="12" data-suffix="M+">12M+</span><span class="stat-label">Data Points</span></div>
+          <div class="stat-card reveal delay-4"><span class="stat-number gold" data-counter data-target="4">4</span><span class="stat-label">Core Platforms</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Platform Showcases -->
+    <section class="section">
+      <div class="container">
+
+        <!-- Platform 1: Talent Database -->
+        <div class="platform-showcase" id="talent-db">
+          <div class="platform-desc">
+            <span class="badge badge-blue" style="margin-bottom:1.5rem;">Platform 01</span>
+            <h2 class="heading-xl reveal" style="margin-bottom:1rem;">Talent <span class="text-gradient-blue">Database</span></h2>
+            <p class="body-lg reveal delay-2">Africa's most comprehensive athlete and creator database — searchable by sport, country, audience size, commercial value, and performance metrics.</p>
+            <ul style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;" class="reveal delay-3">
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--electric-blue);"><i class="fa-solid fa-check"></i></span><span class="body-md">50,000+ athlete profiles across 30+ sports</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--electric-blue);"><i class="fa-solid fa-check"></i></span><span class="body-md">AI-powered talent discovery engine</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--electric-blue);"><i class="fa-solid fa-check"></i></span><span class="body-md">Commercial value scoring system</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--electric-blue);"><i class="fa-solid fa-check"></i></span><span class="body-md">Real-time performance data integration</span></li>
+            </ul>
+          </div>
+          <div class="platform-mockup platform-desc reveal-right">
+            <div class="platform-card-header">
+              <div class="platform-card-dots"><div class="platform-card-dot"></div><div class="platform-card-dot"></div><div class="platform-card-dot"></div></div>
+              <span class="platform-card-title">G1 Talent Database — Dashboard</span>
+            </div>
+            <div class="platform-card-body" style="padding:2rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+                <span class="label-blue">Active Profiles</span>
+                <span class="stat-number blue" style="font-size:2rem;" data-counter data-target="50248">0</span>
+              </div>
+              <div class="mini-chart">
+                <div class="mini-bar" style="height:40%"></div>
+                <div class="mini-bar" style="height:60%"></div>
+                <div class="mini-bar" style="height:45%"></div>
+                <div class="mini-bar" style="height:75%"></div>
+                <div class="mini-bar" style="height:55%"></div>
+                <div class="mini-bar" style="height:80%"></div>
+                <div class="mini-bar" style="height:65%"></div>
+                <div class="mini-bar" style="height:90%"></div>
+                <div class="mini-bar" style="height:70%"></div>
+                <div class="mini-bar" style="height:100%"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:1rem;">
+                <div style="background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:0.75rem;">
+                  <div style="font-size:0.65rem;color:var(--white-muted);margin-bottom:0.25rem;">Football</div>
+                  <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--electric-blue);" data-counter data-target="12400">0</div>
+                </div>
+                <div style="background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:0.75rem;">
+                  <div style="font-size:0.65rem;color:var(--white-muted);margin-bottom:0.25rem;">Athletics</div>
+                  <div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold);" data-counter data-target="8900">0</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider-blue"></div>
+
+        <!-- Platform 2: Marketplace -->
+        <div class="platform-showcase" id="marketplace">
+          <div class="platform-mockup reveal-left">
+            <div class="platform-card-header">
+              <div class="platform-card-dots"><div class="platform-card-dot"></div><div class="platform-card-dot"></div><div class="platform-card-dot"></div></div>
+              <span class="platform-card-title">G1 Marketplace — Live Deals</span>
+            </div>
+            <div class="platform-card-body" style="padding:2rem;">
+              <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.875rem;background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);">
+                  <span style="font-size:0.85rem;color:var(--white);">Nike × Kofi Mensah</span>
+                  <span class="badge badge-gold">$250K</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.875rem;background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);">
+                  <span style="font-size:0.85rem;color:var(--white);">Pepsi × AFCON Rights</span>
+                  <span class="badge badge-blue">$1.2M</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:0.875rem;background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);">
+                  <span style="font-size:0.85rem;color:var(--white);">TotalEnergies × Football Summit</span>
+                  <span class="badge badge-gold">$800K</span>
+                </div>
+              </div>
+              <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;justify-content:space-between;">
+                <span class="body-sm">Total Active Deals</span>
+                <span style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold);" data-counter data-target="142">0</span>
+              </div>
+            </div>
+          </div>
+          <div class="platform-desc">
+            <span class="badge badge-gold" style="margin-bottom:1.5rem;">Platform 02</span>
+            <h2 class="heading-xl reveal" style="margin-bottom:1rem;">Digital <span class="text-gradient-gold">Marketplace</span></h2>
+            <p class="body-lg reveal delay-2">A live transactional platform where brands and talent connect, negotiate, and execute commercial deals — fully tracked and measured.</p>
+            <ul style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;" class="reveal delay-3">
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--gold);"><i class="fa-solid fa-check"></i></span><span class="body-md">Sponsorship rights marketplace</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--gold);"><i class="fa-solid fa-check"></i></span><span class="body-md">Athlete endorsement matching</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--gold);"><i class="fa-solid fa-check"></i></span><span class="body-md">Contract generation and tracking</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--gold);"><i class="fa-solid fa-check"></i></span><span class="body-md">Payment and compliance tools</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="divider-gold"></div>
+
+        <!-- Platform 3: Analytics -->
+        <div class="platform-showcase" id="analytics">
+          <div class="platform-desc">
+            <span class="badge badge-blue" style="margin-bottom:1.5rem;">Platform 03</span>
+            <h2 class="heading-xl reveal" style="margin-bottom:1rem;">Analytics <span class="text-gradient-blue">Suite</span></h2>
+            <p class="body-lg reveal delay-2">Real-time performance intelligence for athletes, brands, and event organizers — turning African sports data into strategic advantage.</p>
+            <ul style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;" class="reveal delay-3">
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--electric-blue);"><i class="fa-solid fa-check"></i></span><span class="body-md">Athlete performance tracking</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--electric-blue);"><i class="fa-solid fa-check"></i></span><span class="body-md">Brand ROI measurement</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--electric-blue);"><i class="fa-solid fa-check"></i></span><span class="body-md">Audience sentiment analysis</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--electric-blue);"><i class="fa-solid fa-check"></i></span><span class="body-md">Predictive market insights</span></li>
+            </ul>
+          </div>
+          <div class="platform-mockup platform-desc reveal-right">
+            <div class="platform-card-header">
+              <div class="platform-card-dots"><div class="platform-card-dot"></div><div class="platform-card-dot"></div><div class="platform-card-dot"></div></div>
+              <span class="platform-card-title">G1 Analytics — Brand Performance</span>
+            </div>
+            <div class="platform-card-body" style="padding:2rem;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:1rem;">
+                <span class="label-blue">Campaign ROI</span>
+                <span class="stat-number gold" style="font-size:1.5rem;" data-counter data-target="340" data-suffix="%">0%</span>
+              </div>
+              <div class="mini-chart">
+                <div class="mini-bar gold" style="height:30%"></div>
+                <div class="mini-bar" style="height:50%"></div>
+                <div class="mini-bar gold" style="height:40%"></div>
+                <div class="mini-bar" style="height:70%"></div>
+                <div class="mini-bar gold" style="height:60%"></div>
+                <div class="mini-bar" style="height:85%"></div>
+                <div class="mini-bar gold" style="height:75%"></div>
+                <div class="mini-bar" style="height:100%"></div>
+              </div>
+              <div style="margin-top:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span class="badge badge-blue">Reach ↑ 42%</span>
+                <span class="badge badge-gold">Sentiment ↑ 28%</span>
+                <span class="badge badge-blue">Sales ↑ 15%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider-blue"></div>
+
+        <!-- Platform 4: University -->
+        <div class="platform-showcase" id="university">
+          <div style="border-radius:var(--radius-xl);background:var(--charcoal-2);border:1px solid var(--border-subtle);padding:3rem;text-align:center;" class="reveal-left">
+            <div style="font-size:6rem;margin-bottom:1rem;filter:drop-shadow(0 0 20px rgba(201,168,76,0.3));"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3 class="heading-md" style="margin-bottom:0.75rem;color:var(--gold);">G1 University</h3>
+            <p class="body-md">Scholarships, courses, and partnerships with leading African and global universities to ensure every athlete has a life beyond sport.</p>
+            <div style="display:flex;justify-content:center;gap:2rem;margin-top:2rem;">
+              <div class="stat-item" style="align-items:center;">
+                <span class="stat-number gold" style="font-size:2.5rem;" data-counter data-target="500" data-suffix="+">500+</span>
+                <span class="stat-label">Scholarships</span>
+              </div>
+              <div class="stat-item" style="align-items:center;">
+                <span class="stat-number blue" style="font-size:2.5rem;" data-counter data-target="25" data-suffix="+">25+</span>
+                <span class="stat-label">Partner Universities</span>
+              </div>
+            </div>
+          </div>
+          <div class="platform-desc">
+            <span class="badge badge-gold" style="margin-bottom:1.5rem;">Platform 04</span>
+            <h2 class="heading-xl reveal" style="margin-bottom:1rem;">G1 <span class="text-gradient-gold">University</span></h2>
+            <p class="body-lg reveal delay-2">Education pathways that transform athletes into complete professionals — combining elite sport with world-class academic credentials.</p>
+            <ul style="margin-top:1.5rem;display:flex;flex-direction:column;gap:0.75rem;" class="reveal delay-3">
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--gold);"><i class="fa-solid fa-check"></i></span><span class="body-md">University scholarship matching</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--gold);"><i class="fa-solid fa-check"></i></span><span class="body-md">Online sports business courses</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--gold);"><i class="fa-solid fa-check"></i></span><span class="body-md">Post-career transition support</span></li>
+              <li style="display:flex;gap:0.75rem;align-items:center;"><span style="color:var(--gold);"><i class="fa-solid fa-check"></i></span><span class="body-md">Mentorship from industry leaders</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="section-lg" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-blue">Built on World-Class Tech</span></div>
+          <h2 class="display-md reveal">Our Technology <span class="text-gradient-blue">Stack</span></h2>
+        </div>
+        <div class="tech-stack-grid stagger-children">
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-bolt"></i></div><div class="tech-item-name">Real-Time Data</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-robot"></i></div><div class="tech-item-name">AI/ML Engine</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-cloud"></i>️</div><div class="tech-item-name">Cloud Native</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-lock"></i></div><div class="tech-item-name">Enterprise Security</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-chart-column"></i></div><div class="tech-item-name">Advanced Analytics</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-mobile-screen"></i></div><div class="tech-item-name">Mobile First</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-link"></i></div><div class="tech-item-name">API Framework</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-globe"></i></div><div class="tech-item-name">Multi-Language</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-credit-card"></i></div><div class="tech-item-name">Payment Suite</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div class="tech-item-name">Smart Search</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-satellite-dish"></i></div><div class="tech-item-name">CDN Network</div></div>
+          <div class="tech-item"><div class="tech-item-icon"><i class="fa-solid fa-clipboard"></i></div><div class="tech-item-name">Contract Engine</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section-lg">
+      <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
+          <div>
+            <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-gold">What's Coming</span></div>
+            <h2 class="display-md reveal" style="margin-bottom:3rem;">Platform <span class="text-gradient-gold">Roadmap</span></h2>
+          </div>
+          <div>
+            <div class="roadmap-timeline reveal delay-2">
+              <div class="roadmap-item done">
+                <div class="roadmap-quarter">Q1 2024 — Completed</div>
+                <h4 class="heading-sm" style="margin-bottom:0.5rem;">Talent Database v2.0</h4>
+                <p class="body-sm">AI-powered search, performance scoring, 50K+ profiles</p>
+              </div>
+              <div class="roadmap-item done">
+                <div class="roadmap-quarter">Q3 2024 — Completed</div>
+                <h4 class="heading-sm" style="margin-bottom:0.5rem;">Marketplace Launch</h4>
+                <p class="body-sm">Live deal tracking, contract generation, payment integration</p>
+              </div>
+              <div class="roadmap-item">
+                <div class="roadmap-quarter">Q1 2025 — In Progress</div>
+                <h4 class="heading-sm" style="margin-bottom:0.5rem;">Analytics Suite Pro</h4>
+                <p class="body-sm">Real-time brand ROI, predictive audience modeling, sentiment analysis</p>
+              </div>
+              <div class="roadmap-item">
+                <div class="roadmap-quarter">Q3 2025 — Upcoming</div>
+                <h4 class="heading-sm" style="margin-bottom:0.5rem;">G1 University App</h4>
+                <p class="body-sm">Mobile-first education platform with live mentorship and courses</p>
+              </div>
+              <div class="roadmap-item">
+                <div class="roadmap-quarter">2026 — Vision</div>
+                <h4 class="heading-sm" style="margin-bottom:0.5rem;">Continental API Network</h4>
+                <p class="body-sm">Open API ecosystem connecting all African sports federations and clubs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <h2 class="display-md reveal" style="margin-bottom:1.5rem;">Request a<br><span class="text-gradient-blue">Platform Demo</span></h2>
+        <a href="contact.html" class="btn btn-primary btn-lg reveal delay-2">Get Access →</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Our Ecosystem — Group One Sports + Entertainment's four pillars: Talent, Brand Partnerships, Platforms, and Events.">
+  <meta property="og:title" content="Our Ecosystem | Group One Sports + Entertainment">
+  <title>Our Ecosystem | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .pillar-section {
+      padding-block: clamp(5rem, 10vw, 10rem);
+      position: relative;
+      overflow: hidden;
+    }
+    .pillar-section:nth-child(even) { background: var(--charcoal-2); }
+    .pillar-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .pillar-inner.reverse { direction: rtl; }
+    .pillar-inner.reverse > * { direction: ltr; }
+    .pillar-number {
+      font-family: var(--font-display);
+      font-size: 10rem;
+      line-height: 1;
+      color: var(--white-faint);
+      position: absolute;
+      top: -2rem;
+      right: -1rem;
+      pointer-events: none;
+    }
+    .pillar-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .pillar-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      transition: all var(--duration-mid);
+    }
+    .pillar-feature:hover {
+      background: var(--surface-2);
+      border-color: var(--border-blue);
+    }
+    .pillar-feature-icon {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .pillar-feature-text {
+      font-size: 0.85rem;
+      color: var(--white-dim);
+      font-weight: 500;
+    }
+    .pillar-visual {
+      position: relative;
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .pillar-visual-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .pillar-visual-icon {
+      font-size: 8rem;
+      filter: drop-shadow(0 0 40px rgba(0,102,255,0.3));
+    }
+    .pillar-visual-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--charcoal-3), var(--charcoal-4));
+    }
+    @media (max-width: 900px) {
+      .pillar-inner { grid-template-columns: 1fr; }
+      .pillar-inner.reverse { direction: ltr; }
+      .pillar-features { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="page-hero section-lg" style="background: linear-gradient(160deg, #050510, var(--black)); min-height:55vh;">
+      <div class="orb orb-blue" style="width:600px;height:600px;top:-150px;left:50%;transform:translateX(-50%);opacity:0.08;"></div>
+      <div class="hero-fade-bottom"></div>
+      <div class="container page-hero-content" style="padding-top:0;">
+        <div class="section-label" style="margin-bottom:1.5rem;"><span class="label-blue">What We Build</span></div>
+        <h1 class="display-xl">
+          The Four Pillars<br>Of <span class="text-gradient-blue">Africa's</span><br>Sports Ecosystem
+        </h1>
+        <p class="body-lg" style="max-width:580px; margin-top:1.5rem;">
+          Each pillar is engineered to operate independently and synergistically — creating a self-reinforcing ecosystem that compounds value over time.
+        </p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:2.5rem;">
+          <a href="#talent" class="btn btn-ghost btn-sm">Talent</a>
+          <a href="#partnerships" class="btn btn-ghost btn-sm">Partnerships</a>
+          <a href="#platforms" class="btn btn-ghost btn-sm">Platforms</a>
+          <a href="#events" class="btn btn-ghost btn-sm">Events</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- -- Pillar 1: Talent -- -->
+    <section class="pillar-section" id="talent">
+      <div class="container">
+        <div class="pillar-inner">
+          <div>
+            <span class="badge badge-blue" style="margin-bottom:1.5rem;">Pillar 01</span>
+            <h2 class="display-md reveal" style="margin-bottom:1.5rem; color:var(--electric-blue);">Talent</h2>
+            <p class="body-lg reveal delay-2">We identify, sign, develop and represent Africa's elite athletes and creators — building careers that transcend their sport and create lasting commercial legacies.</p>
+            <div class="pillar-features stagger-children">
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-person-running"></i></span>
+                <span class="pillar-feature-text">Athlete Management</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-mobile-screen"></i></span>
+                <span class="pillar-feature-text">Creator Management</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-scale-balanced"></i>?</span>
+                <span class="pillar-feature-text">Legal Representation</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-briefcase"></i></span>
+                <span class="pillar-feature-text">Career Development</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-face-grin-money"></i></span>
+                <span class="pillar-feature-text">Commercial Deals</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span class="pillar-feature-text">Education Pathways</span>
+              </div>
+            </div>
+            <a href="talent.html" class="btn btn-primary" style="margin-top:2rem;">Explore Talent Division ?</a>
+          </div>
+          <div class="pillar-visual reveal-right">
+            <div class="pillar-visual-bg"></div>
+            <div class="pillar-visual-inner">
+              <img src="assets/images/talent_hero.png" alt="Talent" class="object-cover" style="position:absolute;inset:0;opacity:0.8;">
+              <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(5,5,5,0.8), transparent 60%);"></div>
+              <div style="position:absolute;bottom:2rem;left:2rem;">
+                <div class="stat-number blue" style="font-size:3rem;" data-counter data-target="250" data-suffix="+">250+</div>
+                <div class="stat-label">Athletes Represented</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -- Pillar 2: Brand Partnerships -- -->
+    <section class="pillar-section" id="partnerships">
+      <div class="container">
+        <div class="pillar-inner reverse">
+          <div class="pillar-visual reveal-left" style="aspect-ratio:4/3; background:linear-gradient(135deg, var(--charcoal-3), var(--charcoal-4)); border-radius:var(--radius-2xl); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+            <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(201,168,76,0.1), transparent 70%);"></div>
+            <div style="font-size:7rem; filter:drop-shadow(0 0 30px rgba(201,168,76,0.3));"><i class="fa-solid fa-handshake"></i></div>
+            <div style="position:absolute;bottom:2rem;left:2rem;">
+              <div class="stat-number gold" style="font-size:3rem;" data-counter data-target="85" data-suffix="+">85+</div>
+              <div class="stat-label">Brand Partners</div>
+            </div>
+          </div>
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:1.5rem;">Pillar 02</span>
+            <h2 class="display-md reveal" style="margin-bottom:1.5rem; color:var(--gold);">Brand Partnerships</h2>
+            <p class="body-lg reveal delay-2">We connect multinational and African brands with the continent's most passionate audiences — architecting sponsorships, activations, and campaigns that deliver measurable commercial outcomes.</p>
+            <div class="pillar-features stagger-children">
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-clipboard"></i></span>
+                <span class="pillar-feature-text">Sponsorship Strategy</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-chart-column"></i></span>
+                <span class="pillar-feature-text">Audience Insights</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-box"></i></span>
+                <span class="pillar-feature-text">Rights Packaging</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-tent"></i></span>
+                <span class="pillar-feature-text">Campaign Activation</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-seedling"></i></span>
+                <span class="pillar-feature-text">CSR Integration</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-chart-line"></i></span>
+                <span class="pillar-feature-text">ROI Reporting</span>
+              </div>
+            </div>
+            <a href="partnerships.html" class="btn btn-gold" style="margin-top:2rem;">Explore Partnerships ?</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -- Pillar 3: Platforms -- -->
+    <section class="pillar-section" id="platforms">
+      <div class="container">
+        <div class="pillar-inner">
+          <div>
+            <span class="badge badge-blue" style="margin-bottom:1.5rem;">Pillar 03</span>
+            <h2 class="display-md reveal" style="margin-bottom:1.5rem; color:var(--electric-blue);">Platforms</h2>
+            <p class="body-lg reveal delay-2">Proprietary digital infrastructure that powers the entire ecosystem — from talent discovery to brand analytics, marketplace transactions to university enrolments.</p>
+            <div class="pillar-features stagger-children">
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-folder-open"></i>?</span>
+                <span class="pillar-feature-text">Talent Database</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-cart-shopping"></i></span>
+                <span class="pillar-feature-text">Digital Marketplace</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-arrow-trend-down"></i></span>
+                <span class="pillar-feature-text">Performance Analytics</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-dumbbell"></i>?</span>
+                <span class="pillar-feature-text">Training Tools</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span class="pillar-feature-text">University Pathways</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-link"></i></span>
+                <span class="pillar-feature-text">API Integrations</span>
+              </div>
+            </div>
+            <a href="platforms.html" class="btn btn-primary" style="margin-top:2rem;">Explore Platforms ?</a>
+          </div>
+          <div class="reveal-right" style="border-radius:var(--radius-2xl); overflow:hidden; background:var(--charcoal-3); border:1px solid var(--border-subtle); padding:2rem;">
+            <div style="font-size:7rem;text-align:center;padding:2rem;filter:drop-shadow(0 0 30px rgba(0,102,255,0.3));"><i class="fa-solid fa-laptop"></i></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div style="background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1rem;text-align:center;">
+                <div class="stat-number blue" style="font-size:2rem;" data-counter data-target="50" data-suffix="K+">50K+</div>
+                <div class="stat-label" style="font-size:0.7rem;">Talent Profiles</div>
+              </div>
+              <div style="background:var(--surface-1);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:1rem;text-align:center;">
+                <div class="stat-number gold" style="font-size:2rem;" data-counter data-target="99" data-suffix="%">99%</div>
+                <div class="stat-label" style="font-size:0.7rem;">Platform Uptime</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -- Pillar 4: Events -- -->
+    <section class="pillar-section" id="events">
+      <div class="container">
+        <div class="pillar-inner reverse">
+          <div style="border-radius:var(--radius-2xl);overflow:hidden;position:relative;" class="reveal-left">
+            <img src="assets/images/events_bg.png" alt="Events" style="width:100%;aspect-ratio:4/3;object-fit:cover;">
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(5,5,5,0.7),transparent 60%);"></div>
+            <div style="position:absolute;bottom:2rem;left:2rem;">
+              <div class="stat-number gold" style="font-size:3rem;" data-counter data-target="50" data-suffix="+">50+</div>
+              <div class="stat-label">Events Delivered</div>
+            </div>
+          </div>
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:1.5rem;">Pillar 04</span>
+            <h2 class="display-md reveal" style="margin-bottom:1.5rem; color:var(--gold);">Events</h2>
+            <p class="body-lg reveal delay-2">We design and produce world-class sporting events, tournaments, conferences, and brand activations that draw global attention to Africa's talent and audiences.</p>
+            <div class="pillar-features stagger-children">
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-building"></i></span>
+                <span class="pillar-feature-text">Tournament Production</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-clapperboard"></i></span>
+                <span class="pillar-feature-text">Media Coverage</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-tent"></i></span>
+                <span class="pillar-feature-text">Brand Activations</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-microphone"></i></span>
+                <span class="pillar-feature-text">Conferences</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-trophy"></i></span>
+                <span class="pillar-feature-text">Award Ceremonies</span>
+              </div>
+              <div class="pillar-feature">
+                <span class="pillar-feature-icon"><i class="fa-solid fa-tv"></i></span>
+                <span class="pillar-feature-text">Broadcast Rights</span>
+              </div>
+            </div>
+            <a href="events.html" class="btn btn-gold" style="margin-top:2rem;">Explore Events ?</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <h2 class="display-md reveal" style="margin-bottom:2rem;">Ready to Enter<br><span class="text-gradient-blue">The Ecosystem?</span></h2>
+        <a href="contact.html" class="btn btn-primary btn-lg reveal delay-2">Let's Talk ?</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+

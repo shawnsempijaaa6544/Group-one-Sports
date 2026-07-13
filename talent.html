@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Group One Sports Talent Division — Africa's elite athlete and creator management, representation, and career development.">
+  <meta property="og:title" content="Talent | Group One Sports + Entertainment">
+  <title>Talent | Group One Sports + Entertainment</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <style>
+    .talent-hero-img {
+      position: absolute; inset: 0; z-index: 1;
+      background-image: url('assets/images/talent_hero.png');
+      background-size: cover; background-position: center top; opacity: 0.25;
+    }
+    .talent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 1100px) { .talent-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px)  { .services-list { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .talent-grid { grid-template-columns: 1fr 1fr; } .services-list { grid-template-columns: 1fr; } }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="hero" style="min-height:80vh;">
+      <div class="talent-hero-img"></div>
+      <div class="hero-gradient-bg"></div>
+      <div class="hero-fade-bottom"></div>
+      <div class="orb orb-blue" style="width:500px;height:500px;top:0;right:0;opacity:0.1;"></div>
+      <div class="hero-content container" style="display:flex;flex-direction:column;justify-content:flex-end;min-height:80vh;padding-bottom:5rem;">
+        <div class="hero-eyebrow" style="opacity:1;transform:none;">
+          <span class="badge badge-blue">Talent Division</span>
+        </div>
+        <h1 class="display-xl" style="max-width:750px; margin-bottom:1.5rem;">
+          Africa's Athletes,<br><span class="text-gradient-blue">World-Class</span><br>Representation
+        </h1>
+        <p class="body-lg" style="max-width:520px; margin-bottom:2.5rem;">
+          We identify, develop and represent elite athletes and creators across Africa — building careers that transcend sport and create lasting commercial legacies.
+        </p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary btn-lg">Represent My Career</a>
+          <a href="#featured-talent" class="btn btn-outline btn-lg">Meet Our Talent</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card reveal"><span class="stat-number blue" data-counter data-target="250" data-suffix="+">0+</span><span class="stat-label">Athletes</span></div>
+          <div class="stat-card reveal delay-2"><span class="stat-number gold" data-counter data-target="30" data-suffix="+">0+</span><span class="stat-label">Sports Covered</span></div>
+          <div class="stat-card reveal delay-3"><span class="stat-number blue" data-counter data-target="54">0</span><span class="stat-label">Countries</span></div>
+          <div class="stat-card reveal delay-4"><span class="stat-number gold" data-counter data-target="500" data-suffix="M+">0M+</span><span class="stat-label">Combined Audience</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services -->
+    <section class="section-lg">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" style="justify-content:center;"><span class="label-blue">What We Offer</span></div>
+          <h2 class="display-md reveal">Full-Spectrum<br><span class="text-gradient-blue">Talent Services</span></h2>
+        </div>
+        <div class="services-list stagger-children">
+          <div class="service-card">
+            <div class="service-card-number">01</div>
+            <div class="service-card-icon"><i class="fa-solid fa-trophy"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Athlete Management</h3>
+            <p class="body-sm">End-to-end athlete representation covering contracts, endorsements, media, and career planning for elite African competitors.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-number">02</div>
+            <div class="service-card-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Creator Management</h3>
+            <p class="body-sm">Sports creators and influencers managed for maximum commercial impact — brand deals, content strategy, and audience growth.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-number">03</div>
+            <div class="service-card-icon"><i class="fa-solid fa-scale-balanced"></i>?</div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Legal Representation</h3>
+            <p class="body-sm">Expert legal guidance for contracts, image rights, dispute resolution, and intellectual property protection.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-number">04</div>
+            <div class="service-card-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Commercial Partnerships</h3>
+            <p class="body-sm">Curating and negotiating brand partnerships that align with the athlete's values and maximize long-term earning potential.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-number">05</div>
+            <div class="service-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Education & Career</h3>
+            <p class="body-sm">University scholarship pathways, post-career transition planning, and personal development programs for all athletes.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-card-number">06</div>
+            <div class="service-card-icon"><i class="fa-solid fa-earth-africa"></i></div>
+            <h3 class="heading-sm" style="margin-bottom:0.75rem;">Global Exposure</h3>
+            <p class="body-sm">International market access, media placement, and global brand positioning for Africa's most promising talents.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Talent -->
+    <section class="section-lg" id="featured-talent" style="background:var(--charcoal-2);">
+      <div class="container">
+        <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+          <div>
+            <div class="section-label"><span class="label-gold">Our Athletes</span></div>
+            <h2 class="display-md reveal">Featured <span class="text-gradient-gold">Talent</span></h2>
+          </div>
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="football">Football</button>
+            <button class="filter-btn" data-filter="athletics">Athletics</button>
+            <button class="filter-btn" data-filter="basketball">Basketball</button>
+            <button class="filter-btn" data-filter="creator">Creators</button>
+          </div>
+        </div>
+        <div class="talent-grid">
+          <!-- Talent Cards (placeholder with gradient backgrounds) -->
+          <div class="talent-card" data-category="football">
+            <div style="width:100%;height:100%;background:linear-gradient(160deg,#0d1a2d,#0d2a4d);display:flex;align-items:flex-end;">
+              <div style="font-size:5rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);"><i class="fa-solid fa-futbol"></i></div>
+            </div>
+            <div class="talent-card-overlay"></div>
+            <div class="talent-card-info">
+              <div class="talent-card-sport">Football</div>
+              <div class="talent-card-name">Kofi Mensah</div>
+              <div class="talent-card-country">???? Ghana</div>
+              <div class="talent-card-actions">
+                <a href="contact.html" class="btn btn-primary btn-sm">View Profile</a>
+              </div>
+            </div>
+          </div>
+          <div class="talent-card" data-category="athletics">
+            <div style="width:100%;height:100%;background:linear-gradient(160deg,#1a1200,#2d1f00);display:flex;align-items:flex-end;">
+              <div style="font-size:5rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);"><i class="fa-solid fa-person-running"></i></div>
+            </div>
+            <div class="talent-card-overlay"></div>
+            <div class="talent-card-info">
+              <div class="talent-card-sport">Athletics</div>
+              <div class="talent-card-name">Amara Diallo</div>
+              <div class="talent-card-country">???? Senegal</div>
+              <div class="talent-card-actions">
+                <a href="contact.html" class="btn btn-primary btn-sm">View Profile</a>
+              </div>
+            </div>
+          </div>
+          <div class="talent-card" data-category="basketball">
+            <div style="width:100%;height:100%;background:linear-gradient(160deg,#0a0d1a,#1a1040);display:flex;align-items:flex-end;">
+              <div style="font-size:5rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);"><i class="fa-solid fa-basketball"></i></div>
+            </div>
+            <div class="talent-card-overlay"></div>
+            <div class="talent-card-info">
+              <div class="talent-card-sport">Basketball</div>
+              <div class="talent-card-name">Nadia Okonkwo</div>
+              <div class="talent-card-country">???? Nigeria</div>
+              <div class="talent-card-actions">
+                <a href="contact.html" class="btn btn-primary btn-sm">View Profile</a>
+              </div>
+            </div>
+          </div>
+          <div class="talent-card" data-category="creator">
+            <div style="width:100%;height:100%;background:linear-gradient(160deg,#0d2008,#1a3a10);display:flex;align-items:flex-end;">
+              <div style="font-size:5rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);"><i class="fa-solid fa-video"></i></div>
+            </div>
+            <div class="talent-card-overlay"></div>
+            <div class="talent-card-info">
+              <div class="talent-card-sport">Content Creator</div>
+              <div class="talent-card-name">Thembi Dlamini</div>
+              <div class="talent-card-country">???? South Africa</div>
+              <div class="talent-card-actions">
+                <a href="contact.html" class="btn btn-primary btn-sm">View Profile</a>
+              </div>
+            </div>
+          </div>
+          <div class="talent-card" data-category="football">
+            <div style="width:100%;height:100%;background:linear-gradient(160deg,#0d1a2d,#0d2a4d);">
+              <div style="font-size:5rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);"><i class="fa-solid fa-futbol"></i></div>
+            </div>
+            <div class="talent-card-overlay"></div>
+            <div class="talent-card-info">
+              <div class="talent-card-sport">Football</div>
+              <div class="talent-card-name">Lamine Traoré</div>
+              <div class="talent-card-country">???? Côte d'Ivoire</div>
+              <div class="talent-card-actions">
+                <a href="contact.html" class="btn btn-primary btn-sm">View Profile</a>
+              </div>
+            </div>
+          </div>
+          <div class="talent-card" data-category="athletics">
+            <div style="width:100%;height:100%;background:linear-gradient(160deg,#1a1200,#2d1f00);">
+              <div style="font-size:5rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);"><i class="fa-solid fa-person-swimming"></i></div>
+            </div>
+            <div class="talent-card-overlay"></div>
+            <div class="talent-card-info">
+              <div class="talent-card-sport">Swimming</div>
+              <div class="talent-card-name">Fatima Al-Rashid</div>
+              <div class="talent-card-country">???? Egypt</div>
+              <div class="talent-card-actions">
+                <a href="contact.html" class="btn btn-primary btn-sm">View Profile</a>
+              </div>
+            </div>
+          </div>
+          <div class="talent-card" data-category="basketball">
+            <div style="width:100%;height:100%;background:linear-gradient(160deg,#0a0d1a,#1a1040);">
+              <div style="font-size:5rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);"><i class="fa-solid fa-hand-fist"></i></div>
+            </div>
+            <div class="talent-card-overlay"></div>
+            <div class="talent-card-info">
+              <div class="talent-card-sport">Boxing</div>
+              <div class="talent-card-name">Joseph Mwangi</div>
+              <div class="talent-card-country">???? Kenya</div>
+              <div class="talent-card-actions">
+                <a href="contact.html" class="btn btn-primary btn-sm">View Profile</a>
+              </div>
+            </div>
+          </div>
+          <div class="talent-card" data-category="creator">
+            <div style="width:100%;height:100%;background:linear-gradient(160deg,#0d2008,#1a3a10);">
+              <div style="font-size:5rem;position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);"><i class="fa-solid fa-microphone-lines"></i>?</div>
+            </div>
+            <div class="talent-card-overlay"></div>
+            <div class="talent-card-info">
+              <div class="talent-card-sport">Sports Media</div>
+              <div class="talent-card-name">Yusuf Ibrahim</div>
+              <div class="talent-card-country">???? Tanzania</div>
+              <div class="talent-card-actions">
+                <a href="contact.html" class="btn btn-primary btn-sm">View Profile</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-12">
+          <a href="contact.html" class="btn btn-outline-blue btn-lg">Apply for Representation ?</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-xl cta-section">
+      <div class="cta-glow"></div>
+      <div class="container" style="position:relative;z-index:1;text-align:center;">
+        <h2 class="display-md reveal" style="margin-bottom:1.5rem;">Ready to Elevate<br><span class="text-gradient-blue">Your Career?</span></h2>
+        <p class="body-lg reveal delay-2" style="max-width:480px;margin:0 auto 2.5rem;">Whether you're an elite athlete or emerging creator, we have the network and expertise to take you to the next level.</p>
+        <a href="contact.html" class="btn btn-primary btn-lg reveal delay-3">Apply for Representation ?</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
+
